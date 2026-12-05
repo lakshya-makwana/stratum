@@ -1,0 +1,49 @@
+import logging
+
+from fastapi import FastAPI, Request, Response
+from fastapi.middleware.cors import CORSMiddleware
+from sqlalchemy import text
+from starlette.middleware.base import RequestResponseEndpoint
+
+from app.api.v1 import auth, workspaces
+from app.api.v1.deps import SessionDep
+from app.core.config import get_settings
+from app.core.errors import error_response, install_error_handlers
+from app.core.logging import configure_logging
+from app.core.rate_limit import AuthLimiter
+from app.schemas.auth import HealthResponse
+
+
+def create_app() -> FastAPI:
+    settings = get_settings()
+    configure_logging()
+    app = FastAPI(title="Stratum API", version="0.1.0")
+    app.state.settings = settings
+    limiter = AuthLimiter(settings.auth_attempts_per_minute)
+    app.add_middleware(CORSMiddleware, allow_origins=[settings.web_origin],
+                       allow_credentials=True, allow_methods=["GET", "POST"],
+                       allow_headers=["Content-Type"])
+    install_error_handlers(app)
+    app.include_router(auth.router, prefix="/api/v1")
+    app.include_router(workspaces.router, prefix="/api/v1")
+
+    @app.middleware("http")
+    async def request_policy(request: Request, call_next: RequestResponseEndpoint) -> Response:
+        if request.method == "POST" and request.url.path.startswith("/api/v1/auth/"):
+            key = request.client.host if request.client else "unknown"
+            if not limiter.allows(key):
+                return error_response(429, "rate_limited", "Too many attempts. Try again in a minute.")
+        response = await call_next(request)
+        response.headers["Cache-Control"] = "no-store"
+        response.headers["X-Content-Type-Options"] = "nosniff"
+        logging.getLogger("stratum").info("%s %s %s", request.method, request.url.path,
+                                         response.status_code)
+        return response
+
+    @app.get("/api/v1/health", response_model=HealthResponse)
+    def health(session: SessionDep) -> HealthResponse:
+        session.execute(text("SELECT 1"))
+        return HealthResponse(status="ok")
+
+    return app
+
