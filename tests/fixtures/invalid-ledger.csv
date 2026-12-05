@@ -1,0 +1,2 @@
+id,date,kind,category,product,quantity,revenue,cogs,expense,cost_behavior
+s1,2025-02-30,sale,Home,Test product,10,1000,600,0,

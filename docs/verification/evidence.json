@@ -1,0 +1,53 @@
+{
+  "contract": "docs/website-design.md: analyst overview, explicit assumptions, evidence brief, responsive navigation, accessible dialog, target viewports 1440x1000 and 390x844.",
+  "targetViewports": [
+    "1440x1000",
+    "390x844"
+  ],
+  "accessibility": {
+    "status": "pass",
+    "evidence": "Keyboard slider changes update the report; import dialog has a named role, inert background, Shift+Tab wrap and Escape dismissal; chart table alternative is available; small text contrast was strengthened and reduced-motion CSS is present. This is a focused smoke review, not WCAG certification."
+  },
+  "responsive": {
+    "status": "pass",
+    "evidence": "Visually reviewed both target sizes; desktop document width 1440 and mobile width 390 without horizontal overflow. Metric columns fit. Mobile drawer and stacked forecasting layout were exercised."
+  },
+  "contentStates": {
+    "loading": {
+      "status": "pass",
+      "evidence": "A 49,188,964-byte CSV displayed Validating in the background and Cancel validation in the rendered dialog while parsing in a browser Web Worker."
+    },
+    "empty": {
+      "status": "pass",
+      "evidence": "Selecting 2024 in Forecast displayed More history is needed, explained 18 consecutive months and linked to data sources."
+    },
+    "error": {
+      "status": "pass",
+      "evidence": "Invalid 2025-02-30 was rejected with Row 2 date feedback; a 52,428,801-byte file was rejected with File exceeds the 50 MB limit."
+    },
+    "partial": {
+      "status": "pass",
+      "evidence": "A valid two-row ledger with unconfirmed expenses loaded revenue 1000 and gross profit 400; operating profit/margin became Unavailable and a warning explained the limitation."
+    },
+    "success": {
+      "status": "pass",
+      "evidence": "A 7,068,964-byte file validated 40,000 rows with correct preview totals. Decision brief downloaded. Cancelling the large-file dialog preserved the original synthetic dataset."
+    },
+    "permission": {
+      "status": "not-applicable",
+      "reason": "This browser-local website slice has no accounts, shared data service or permissions flow. Managed auth/RLS are unimplemented release requirements, not verified controls."
+    }
+  },
+  "renderedEvidence": [
+    {
+      "viewport": "1440x1000",
+      "artifact": "desktop-observation.txt",
+      "observation": "Observed rendered desktop dashboard, scenario/report parity and no horizontal overflow."
+    },
+    {
+      "viewport": "390x844",
+      "artifact": "mobile-observation.txt",
+      "observation": "Observed rendered mobile overview, demand cards, drawer and named import dialog."
+    }
+  ]
+}
