@@ -3,6 +3,8 @@
 import { useState } from "react";
 import {
   ChartLine,
+  Scale,
+  ShieldCheck,
   ChartSpline,
   SlidersHorizontal,
   ScanSearch,
@@ -18,6 +20,8 @@ import { ThemeToggle } from "./theme-toggle";
 import { useLogout } from "@/features/auth/use-auth";
 
 const sections = {
+  optimization: { label: "Optimization", icon: Scale },
+  risk: { label: "Risk", icon: ShieldCheck },
   overview: { label: "Overview", icon: ChartLine },
   diagnosis: { label: "Diagnosis", icon: ChartColumnDecreasing },
   forecast: { label: "Forecast", icon: ChartSpline },
@@ -81,17 +85,21 @@ export function AppShell({
           {dataset && (
             <>
               <p className="nav-heading analysis-nav">ANALYSIS</p>
-              {Object.entries(sections).map(([key, { label, icon: Icon }]) => (
-                <a
-                  key={key}
-                  className={view === key ? "nav-link active" : "nav-link"}
-                  aria-current={view === key ? "page" : undefined}
-                  href={"/datasets/" + encodeURIComponent(dataset) + "/" + key}
-                >
-                  <Icon size={17} />
-                  {label}
-                </a>
-              ))}
+              {Object.entries(sections)
+                .filter(([key]) => !["optimization", "risk"].includes(key))
+                .map(([key, { label, icon: Icon }]) => (
+                  <a
+                    key={key}
+                    className={view === key ? "nav-link active" : "nav-link"}
+                    aria-current={view === key ? "page" : undefined}
+                    href={
+                      "/datasets/" + encodeURIComponent(dataset) + "/" + key
+                    }
+                  >
+                    <Icon size={17} />
+                    {label}
+                  </a>
+                ))}
               <p className="nav-heading analysis-nav">DECISIONS</p>
               <a
                 className={
@@ -103,6 +111,21 @@ export function AppShell({
                 <SlidersHorizontal size={17} />
                 Scenario Lab
               </a>
+              {Object.entries(sections)
+                .filter(([key]) => ["optimization", "risk"].includes(key))
+                .map(([key, { label, icon: Icon }]) => (
+                  <a
+                    key={key}
+                    className={view === key ? "nav-link active" : "nav-link"}
+                    aria-current={view === key ? "page" : undefined}
+                    href={
+                      "/datasets/" + encodeURIComponent(dataset) + "/" + key
+                    }
+                  >
+                    <Icon size={17} />
+                    {label}
+                  </a>
+                ))}
             </>
           )}
         </nav>

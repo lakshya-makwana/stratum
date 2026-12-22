@@ -1,0 +1,83 @@
+.planning {
+  display: grid;
+  gap: var(--space-5);
+  margin-top: var(--space-5);
+  grid-template-columns: minmax(0, 1fr);
+}
+.planning :is(form, article, fieldset) {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+  padding: 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+.planning .choices {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  align-items: end;
+}
+.planning label {
+  display: grid;
+  gap: 0.4rem;
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+.planning input {
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--foreground);
+  width: 11rem;
+  padding: 0.6rem;
+}
+.planning button {
+  justify-self: start;
+}
+.planning summary {
+  cursor: pointer;
+  margin-bottom: 1rem;
+}
+.plan-scroll {
+  overflow: auto;
+  max-height: 32rem;
+}
+.planning table {
+  width: 100%;
+  text-align: left;
+  border-collapse: collapse;
+}
+.planning :is(td, th) {
+  padding: 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+.plan-bar {
+  display: block;
+  height: 0.4rem;
+  margin-top: 0.4rem;
+  border-radius: 2px;
+}
+.distribution {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 14rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 0.6rem;
+}
+.distribution span {
+  background: var(--series);
+  flex: 1;
+  border-radius: 3px 3px 0 0;
+}
+.distribution i {
+  position: absolute;
+  height: 100%;
+  border-left: 3px dashed var(--decrease);
+}
+.planning figure {
+  margin: 0;
+}

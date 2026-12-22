@@ -1,0 +1,53 @@
+{
+  "synthetic_records": 20689,
+  "days": 717,
+  "simulations": 10000,
+  "horizon": 30,
+  "seconds": 0.005371082996134646,
+  "assumptions": {
+    "budget": 100.0,
+    "channels": [
+      {
+        "name": "A",
+        "minimum": 0.0,
+        "maximum": 100.0,
+        "segments": [
+          {
+            "capacity": 60.0,
+            "rate": 4.0
+          },
+          {
+            "capacity": 40.0,
+            "rate": 1.0
+          }
+        ]
+      },
+      {
+        "name": "B",
+        "minimum": 0.0,
+        "maximum": 100.0,
+        "segments": [
+          {
+            "capacity": 60.0,
+            "rate": 2.0
+          },
+          {
+            "capacity": 40.0,
+            "rate": 1.0
+          }
+        ]
+      }
+    ]
+  },
+  "budget": {
+    "baseline": 300.0,
+    "objective": 320.0,
+    "improvement": 20.0,
+    "requirements": {}
+  },
+  "workforce": {
+    "baseline": 18003.0125698324,
+    "objective": 15245.506281114602,
+    "improvement": 2757.506288717799
+  }
+}

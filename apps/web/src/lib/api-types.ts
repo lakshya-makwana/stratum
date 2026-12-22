@@ -243,6 +243,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/datasets/{id}/optimize/budget": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Budget */
+        post: operations["budget_api_v1_datasets__id__optimize_budget_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/datasets/{id}/optimize/workforce": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Workforce */
+        post: operations["workforce_api_v1_datasets__id__optimize_workforce_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/datasets/{id}/overview": {
         parameters: {
             query?: never;
@@ -254,6 +288,23 @@ export interface paths {
         get: operations["overview_api_v1_datasets__id__overview_get"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/datasets/{id}/risk/monte-carlo": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Risk */
+        post: operations["risk_api_v1_datasets__id__risk_monte_carlo_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -367,6 +418,17 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** Allocation */
+        Allocation: {
+            /** Baseline */
+            baseline: number;
+            /** Name */
+            name: string;
+            /** Plan */
+            plan: number;
+            /** Rate */
+            rate?: number | null;
+        };
         /** Anomalies */
         Anomalies: {
             /** Currency */
@@ -453,6 +515,24 @@ export interface components {
             change: number;
             /** Items */
             items: components["schemas"]["Contribution"][];
+        };
+        /** Budget */
+        Budget: {
+            /** Budget */
+            budget: number;
+            /** Channels */
+            channels: components["schemas"]["Channel"][];
+        };
+        /** Channel */
+        Channel: {
+            /** Maximum */
+            maximum: number;
+            /** Minimum */
+            minimum: number;
+            /** Name */
+            name: string;
+            /** Segments */
+            segments: components["schemas"]["Segment"][];
         };
         /** Check */
         Check: {
@@ -762,6 +842,21 @@ export interface components {
              */
             start: string;
         };
+        /** Plan */
+        Plan: {
+            /** Baseline */
+            baseline: number;
+            /** Improvement */
+            improvement: number;
+            /** Objective */
+            objective: number;
+            /** Requirements */
+            requirements?: {
+                [key: string]: number;
+            };
+            /** Rows */
+            rows: components["schemas"]["Allocation"][];
+        };
         /** Point */
         Point: {
             /** Amount */
@@ -808,6 +903,29 @@ export interface components {
             share: number;
             /** Vital */
             vital: boolean;
+        };
+        /** Risk */
+        Risk: {
+            /** Counts */
+            counts: number[];
+            /** Days */
+            days: number;
+            /** Edges */
+            edges: number[];
+            /** Exceedance */
+            exceedance: number | null;
+            /** Loss */
+            loss: number | null;
+            /** Mean */
+            mean: number;
+            /** P5 */
+            p5: number;
+            /** P50 */
+            p50: number;
+            /** P95 */
+            p95: number;
+            /** Warning */
+            warning: string | null;
         };
         /** SaveScenario */
         SaveScenario: {
@@ -880,6 +998,13 @@ export interface components {
             /** Sensitivity */
             sensitivity: components["schemas"]["Impact"][];
         };
+        /** Segment */
+        Segment: {
+            /** Capacity */
+            capacity: number;
+            /** Rate */
+            rate: number;
+        };
         /** Setting */
         Setting: {
             /**
@@ -889,6 +1014,26 @@ export interface components {
             behaviour: "fixed" | "variable";
             /** Category */
             category: string;
+        };
+        /** Simulation */
+        Simulation: {
+            /** Budget */
+            budget?: number | null;
+            /**
+             * Horizon Days
+             * @default 30
+             */
+            horizon_days: number;
+            /**
+             * Seed
+             * @default 42
+             */
+            seed: number;
+            /**
+             * Simulations
+             * @default 10000
+             */
+            simulations: number;
         };
         /** Site */
         Site: {
@@ -921,6 +1066,13 @@ export interface components {
             status: "overrun" | "at_risk" | "on_budget" | "unavailable";
             /** Vac */
             vac: number | null;
+        };
+        /** Staffing */
+        Staffing: {
+            /** Requirements */
+            requirements?: {
+                [key: string]: number;
+            };
         };
         /** Statement */
         Statement: {
@@ -2303,6 +2455,184 @@ export interface operations {
             };
         };
     };
+    budget_api_v1_datasets__id__optimize_budget_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Budget"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Plan"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    workforce_api_v1_datasets__id__optimize_workforce_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Staffing"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Plan"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
     overview_api_v1_datasets__id__overview_get: {
         parameters: {
             query?: {
@@ -2327,6 +2657,95 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Overview"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    risk_api_v1_datasets__id__risk_monte_carlo_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Simulation"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Risk"];
                 };
             };
             /** @description Unauthorized */

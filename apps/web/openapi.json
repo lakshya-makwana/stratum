@@ -1,6 +1,40 @@
 {
   "components": {
     "schemas": {
+      "Allocation": {
+        "properties": {
+          "baseline": {
+            "title": "Baseline",
+            "type": "number"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "plan": {
+            "title": "Plan",
+            "type": "number"
+          },
+          "rate": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rate"
+          }
+        },
+        "required": [
+          "name",
+          "baseline",
+          "plan"
+        ],
+        "title": "Allocation",
+        "type": "object"
+      },
       "Anomalies": {
         "properties": {
           "currency": {
@@ -179,6 +213,70 @@
           "items"
         ],
         "title": "Bridge",
+        "type": "object"
+      },
+      "Budget": {
+        "properties": {
+          "budget": {
+            "maximum": 1000000000000.0,
+            "minimum": 0.0,
+            "title": "Budget",
+            "type": "number"
+          },
+          "channels": {
+            "items": {
+              "$ref": "#/components/schemas/Channel"
+            },
+            "maxItems": 30,
+            "minItems": 1,
+            "title": "Channels",
+            "type": "array"
+          }
+        },
+        "required": [
+          "budget",
+          "channels"
+        ],
+        "title": "Budget",
+        "type": "object"
+      },
+      "Channel": {
+        "properties": {
+          "maximum": {
+            "maximum": 1000000000000.0,
+            "minimum": 0.0,
+            "title": "Maximum",
+            "type": "number"
+          },
+          "minimum": {
+            "maximum": 1000000000000.0,
+            "minimum": 0.0,
+            "title": "Minimum",
+            "type": "number"
+          },
+          "name": {
+            "maxLength": 80,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "segments": {
+            "items": {
+              "$ref": "#/components/schemas/Segment"
+            },
+            "maxItems": 12,
+            "minItems": 1,
+            "title": "Segments",
+            "type": "array"
+          }
+        },
+        "required": [
+          "name",
+          "minimum",
+          "maximum",
+          "segments"
+        ],
+        "title": "Channel",
         "type": "object"
       },
       "Check": {
@@ -1029,6 +1127,44 @@
         "title": "Period",
         "type": "object"
       },
+      "Plan": {
+        "properties": {
+          "baseline": {
+            "title": "Baseline",
+            "type": "number"
+          },
+          "improvement": {
+            "title": "Improvement",
+            "type": "number"
+          },
+          "objective": {
+            "title": "Objective",
+            "type": "number"
+          },
+          "requirements": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "title": "Requirements",
+            "type": "object"
+          },
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/Allocation"
+            },
+            "title": "Rows",
+            "type": "array"
+          }
+        },
+        "required": [
+          "rows",
+          "baseline",
+          "objective",
+          "improvement"
+        ],
+        "title": "Plan",
+        "type": "object"
+      },
       "Point": {
         "properties": {
           "amount": {
@@ -1151,6 +1287,91 @@
           "vital"
         ],
         "title": "Ranked",
+        "type": "object"
+      },
+      "Risk": {
+        "properties": {
+          "counts": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Counts",
+            "type": "array"
+          },
+          "days": {
+            "title": "Days",
+            "type": "integer"
+          },
+          "edges": {
+            "items": {
+              "type": "number"
+            },
+            "title": "Edges",
+            "type": "array"
+          },
+          "exceedance": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Exceedance"
+          },
+          "loss": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Loss"
+          },
+          "mean": {
+            "title": "Mean",
+            "type": "number"
+          },
+          "p5": {
+            "title": "P5",
+            "type": "number"
+          },
+          "p50": {
+            "title": "P50",
+            "type": "number"
+          },
+          "p95": {
+            "title": "P95",
+            "type": "number"
+          },
+          "warning": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Warning"
+          }
+        },
+        "required": [
+          "days",
+          "warning",
+          "mean",
+          "p5",
+          "p50",
+          "p95",
+          "exceedance",
+          "loss",
+          "edges",
+          "counts"
+        ],
+        "title": "Risk",
         "type": "object"
       },
       "SaveScenario": {
@@ -1336,6 +1557,28 @@
         "title": "ScenarioResult",
         "type": "object"
       },
+      "Segment": {
+        "properties": {
+          "capacity": {
+            "maximum": 1000000000000.0,
+            "minimum": 0.0,
+            "title": "Capacity",
+            "type": "number"
+          },
+          "rate": {
+            "maximum": 1000000000000.0,
+            "minimum": 0.0,
+            "title": "Rate",
+            "type": "number"
+          }
+        },
+        "required": [
+          "capacity",
+          "rate"
+        ],
+        "title": "Segment",
+        "type": "object"
+      },
       "Setting": {
         "properties": {
           "behaviour": {
@@ -1356,6 +1599,45 @@
           "behaviour"
         ],
         "title": "Setting",
+        "type": "object"
+      },
+      "Simulation": {
+        "properties": {
+          "budget": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Budget"
+          },
+          "horizon_days": {
+            "default": 30,
+            "maximum": 365.0,
+            "minimum": 1.0,
+            "title": "Horizon Days",
+            "type": "integer"
+          },
+          "seed": {
+            "default": 42,
+            "maximum": 4294967295.0,
+            "minimum": 0.0,
+            "title": "Seed",
+            "type": "integer"
+          },
+          "simulations": {
+            "default": 10000,
+            "maximum": 20000.0,
+            "minimum": 1.0,
+            "title": "Simulations",
+            "type": "integer"
+          }
+        },
+        "title": "Simulation",
         "type": "object"
       },
       "Site": {
@@ -1499,6 +1781,21 @@
           "projected_margin"
         ],
         "title": "Site",
+        "type": "object"
+      },
+      "Staffing": {
+        "properties": {
+          "requirements": {
+            "additionalProperties": {
+              "maximum": 1000000000000.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            "title": "Requirements",
+            "type": "object"
+          }
+        },
+        "title": "Staffing",
         "type": "object"
       },
       "Statement": {
@@ -3468,6 +3765,226 @@
         "summary": "Forecast"
       }
     },
+    "/api/v1/datasets/{id}/optimize/budget": {
+      "post": {
+        "operationId": "budget_api_v1_datasets__id__optimize_budget_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Budget"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Plan"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "summary": "Budget"
+      }
+    },
+    "/api/v1/datasets/{id}/optimize/workforce": {
+      "post": {
+        "operationId": "workforce_api_v1_datasets__id__optimize_workforce_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Staffing"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Plan"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "summary": "Workforce"
+      }
+    },
     "/api/v1/datasets/{id}/overview": {
       "get": {
         "operationId": "overview_api_v1_datasets__id__overview_get",
@@ -3634,6 +4151,116 @@
           }
         },
         "summary": "Overview"
+      }
+    },
+    "/api/v1/datasets/{id}/risk/monte-carlo": {
+      "post": {
+        "operationId": "risk_api_v1_datasets__id__risk_monte_carlo_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Simulation"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Risk"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "summary": "Risk"
       }
     },
     "/api/v1/datasets/{id}/scenarios": {

@@ -155,3 +155,32 @@ test("cost-only datasets hide sales assumptions and calculate cost changes", asy
   await page.getByRole("button", { name: "Reset", exact: true }).click();
   await expect(page.locator(".headline-result strong")).toHaveText("₹3,650");
 });
+
+test("compare feasible plans and simulate costs", async ({ page }) => {
+  test.setTimeout(90000);
+  const { id } = await (
+    await page.request.post("/api/v1/datasets/synthetic?seed=77", { headers })
+  ).json();
+  await page.goto("/datasets/" + id + "/optimization");
+  await page.getByRole("button", { name: "Optimize plan" }).click();
+  await expect(page.getByText("Modeled return")).toBeVisible();
+  for (const view of ["optimization", "workforce", "risk"]) {
+    if (view === "workforce") {
+      await page.getByRole("button", { name: "Workforce" }).click();
+      await expect(page.getByText("Daily wage cost")).toBeVisible();
+    }
+    if (view === "risk") {
+      await page.getByRole("link", { name: "Risk", exact: true }).click();
+      await page.getByLabel("Budget (₹, optional)").fill("500000");
+      await page.getByRole("button", { name: "Run simulation" }).click();
+      await expect(page.getByText(/Probability of loss/)).toBeVisible();
+    }
+    for (const colorScheme of ["light", "dark"] as const) {
+      await page.emulateMedia({ colorScheme });
+      await page.screenshot({
+        path: "test-results/" + view + "-" + colorScheme + ".png",
+        fullPage: true,
+      });
+    }
+  }
+});

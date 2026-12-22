@@ -1,6 +1,9 @@
+import json
+from hashlib import sha256
 from pathlib import Path
 from uuid import NAMESPACE_URL, uuid5
 
+from sqlalchemy import text
 from sqlalchemy.orm import Session
 
 from app.adapters.site_operations import adapt
@@ -19,7 +22,23 @@ def seed(s: Session, source: str) -> None:
         s.flush()
         s.add(Workspace(id=id, owner_id=id, name=source.title() + " demo"))
         s.flush()
-    if listing(s, id):
+    if existing := listing(s, id):
+        if source == "synthetic":
+            workers = generate(Config())["workers"]
+            skills = {
+                sha256(str(i).encode()).hexdigest(): skill
+                for i, skill in zip(workers.worker_id, workers.skill, strict=True)
+            }
+            s.execute(
+                text("""
+                update records set meta=meta || jsonb_build_object('skill',skills.value)
+                from jsonb_each_text(cast(:skills as jsonb)) skills
+                where dataset_id=:dataset and meta->>'worker'=skills.key
+                and meta->>'skill' is null
+            """),
+                dict(skills=json.dumps(skills), dataset=existing[0]["id"]),
+            )
+            s.commit()
         return
     if source == "public":
         df = retail()

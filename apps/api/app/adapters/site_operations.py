@@ -25,6 +25,7 @@ def adapt(
         unit="day",
         category="Labour",
         kind="cost",
+        skill=a.worker_id.map(t["workers"].set_index("worker_id").skill),
         worker=a.worker_id.map(hashes),
     )
     m = t["materials"]
@@ -40,7 +41,9 @@ def adapt(
     raw = pd.concat([a, m, r], ignore_index=True)
     raw["entity"] = raw.site_id.map(sites)
     d = apply_mapping(raw, {k: k for k in ALIASES})
-    d["meta"] = pd.Series(raw[["ref", "worker", "invoice_ref", "vendor"]].to_dict("records"))
+    d["meta"] = pd.Series(
+        raw[["ref", "worker", "skill", "invoice_ref", "vendor"]].to_dict("records")
+    )
 
     def linked(name: str) -> list[dict[str, Any]]:
         frame = t[name].copy()

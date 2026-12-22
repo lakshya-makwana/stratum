@@ -9,6 +9,7 @@ import { dateLabel } from "@/lib/format";
 import { useDetail, type S } from "./use-analysis";
 import { defaults } from "./periods";
 import { Failure, Loading } from "./states";
+import { Planning } from "./planning";
 import { Overview } from "./overview";
 import { Diagnosis } from "./diagnosis";
 
@@ -107,7 +108,9 @@ function Dashboard({
       {d.source === "public" && (
         <aside className="notice">Public dataset · {d.name}</aside>
       )}
-      {view === "scenarios" ? (
+      {view === "risk" || view === "optimization" ? (
+        <Planning id={d.id} key={d.id + view} risk={view === "risk"} />
+      ) : view === "scenarios" ? (
         <ScenarioLab key={d.id} dataset={d} />
       ) : view === "forecast" ? (
         <ForecastPanel key={d.id} dataset={d} />
