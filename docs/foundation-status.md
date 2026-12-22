@@ -1,5 +1,7 @@
 # Phase 0 foundation checkpoint
 
+For the current implementation see [Phase 1](data-centre.md).
+
 Understand the business. Simulate decisions. Optimise outcomes.
 
 The new source of truth is [stratum-spec/README.md](stratum-spec/README.md), supplied in December 2026. Earlier retail specifications and implementation records remain as historical prototype documentation. The prototype's code and package configuration are preserved; its original README is saved in [prototype-readme.md](prototype-readme.md).

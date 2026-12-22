@@ -1,0 +1,46 @@
+.centre {
+  max-width: 52rem;
+  padding-block: var(--space-6);
+  overflow-wrap: anywhere;
+}
+.centre h3,
+.centre h2 {
+  font-size: var(--text-xl);
+  margin-block: var(--space-6) var(--space-2);
+}
+.centre p {
+  margin-bottom: var(--space-4);
+}
+.centre button,
+.centre input,
+.centre input::file-selector-button {
+  margin: var(--space-2) var(--space-3) var(--space-2) 0;
+}
+.centre select,
+.centre input[type="number"],
+.centre input::file-selector-button {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: var(--space-2);
+  border-radius: var(--radius-sm);
+  max-width: 60%;
+}
+.data-row {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  align-items: center;
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--border);
+  font-variant-numeric: tabular-nums;
+}
+.centre fieldset {
+  min-width: 0;
+}
+.centre input {
+  max-width: 100%;
+}
+.centre details {
+  max-height: 12rem;
+  overflow: auto;
+}

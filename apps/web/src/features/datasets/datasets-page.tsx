@@ -2,7 +2,8 @@
 
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { Database, FolderOpen, LockKeyhole } from "lucide-react";
+import { Database, LockKeyhole } from "lucide-react";
+import { Centre } from "./centre";
 import { AppShell } from "@/components/app-shell";
 import { Button } from "@/components/ui/button";
 import { ApiError } from "@/lib/api-client";
@@ -65,25 +66,11 @@ export function DatasetsPage({ theme }: { theme: string }) {
             </Button>
           </div>
         ) : (
-          <section className="empty-state">
-            <span className="empty-icon">
-              <FolderOpen size={28} strokeWidth={1.5} />
-            </span>
-            <h3>No datasets yet</h3>
-            <p>
-              Your workspace is ready. Dataset upload and synthetic
-              <br className="desktop-break" /> site operations data will be
-              available in the Data Centre phase.
-            </p>
-            <span className="phase-label">Foundation · Phase 0</span>
-          </section>
+          <Centre items={datasets.data?.items ?? []} />
         )}
         <div className="data-footnote">
           <LockKeyhole size={14} />
-          <p>
-            Only you can access this workspace. No business data has been
-            loaded.
-          </p>
+          <p>Only you can access this workspace.</p>
         </div>
       </main>
     </AppShell>

@@ -12,6 +12,11 @@ dependencies = [
   "pydantic[email]>=2.10,<3",
   "pwdlib[argon2]>=0.2,<1",
   "pyjwt>=2.10,<3",
+  "pandas>=3.1.2",
+  "pandas-stubs>=3.1.2.261202",
+  "openpyxl>=3.1.5",
+  "types-openpyxl>=3.1.5.20261220",
+  "python-multipart>=0.0.37",
 ]
 
 [dependency-groups]

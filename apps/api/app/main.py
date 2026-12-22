@@ -25,6 +25,7 @@ def create_app() -> FastAPI:
     )
     app.state.settings = settings
     limiter = AuthLimiter(settings.auth_attempts_per_minute)
+    uploads = AuthLimiter(30)
     app.add_middleware(
         CORSMiddleware,
         allow_origins=[settings.web_origin],
@@ -44,6 +45,17 @@ def create_app() -> FastAPI:
                 return error_response(
                     429, "rate_limited", "Too many attempts. Try again in a minute."
                 )
+        if (
+            request.method == "POST"
+            and request.url.path
+            in {
+                "/api/v1/datasets",
+                "/api/v1/datasets/preview",
+                "/api/v1/datasets/synthetic",
+            }
+            and not uploads.allows(request.client.host if request.client else "unknown")
+        ):
+            return error_response(429, "rate_limited", "Try again in a minute.")
         response = await call_next(request)
         response.headers["Cache-Control"] = "no-store"
         response.headers["X-Content-Type-Options"] = "nosniff"

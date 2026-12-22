@@ -27,7 +27,7 @@ migrate:
 	cd apps/api && .venv/bin/alembic upgrade head
 
 seed:
-	@echo "Dataset seeding arrives in Phase 1."
+	cd apps/api && .venv/bin/python -m scripts.seed
 
 api-types:
 	cd apps/api && PYTHONPATH=. .venv/bin/python scripts/export_openapi.py

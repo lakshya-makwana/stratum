@@ -2,7 +2,7 @@
 
 The current build follows the [December specification](docs/stratum-spec/README.md) in `apps/api` (FastAPI) and `apps/web` (Next.js). See [setup and verification](docs/foundation-status.md) for the new stack. The content below describes the preserved root React/Vite prototype.
 
-Run the new app with `make dev`, after following the linked database and dependency setup. Open http://localhost:3000/register.
+Run the new app with `make dev`, after following the linked database and dependency setup. Open http://localhost:3000/register. The Data Centre imports CSV and XLSX files and generates synthetic site records. See the [Phase 1 guide](docs/data-centre.md).
 
 ## Preserved website prototype
 
