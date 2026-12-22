@@ -6,6 +6,8 @@ Run the new app with `make dev`, after following the linked database and depende
 
 Open a dataset and choose **Overview** or **Diagnosis** to explore trends, compare periods and review project budgets. The [Phase 2 guide](docs/overview-diagnosis.md) explains the calculations and data requirements.
 
+Choose **Forecast** to compare models against a last-value baseline or **Anomalies** to inspect unusual records. The [Phase 3 guide](docs/forecast-anomalies.md) covers validation, limitations and reproducible benchmarks.
+
 ## Preserved website prototype
 
 Business Strategy & Decision Intelligence for retail SMEs. Understand profit movement, test business assumptions, and turn the evidence into a decision brief.

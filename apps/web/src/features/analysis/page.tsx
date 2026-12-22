@@ -12,6 +12,8 @@ import { Failure, Loading } from "./states";
 import { Overview } from "./overview";
 import { Diagnosis } from "./diagnosis";
 
+import { ForecastPanel } from "./forecast";
+import { AnomalyPanel } from "./anomalies";
 export function AnalysisPage({
   id,
   theme,
@@ -100,7 +102,13 @@ function Dashboard({
       {d.source === "public" && (
         <aside className="notice">Public dataset · {d.name}</aside>
       )}
-      <PeriodPanel d={d} view={view} />
+      {view === "forecast" ? (
+        <ForecastPanel key={d.id} dataset={d} />
+      ) : view === "anomalies" ? (
+        <AnomalyPanel key={d.id} dataset={d} />
+      ) : (
+        <PeriodPanel d={d} view={view} />
+      )}
     </>
   );
 }

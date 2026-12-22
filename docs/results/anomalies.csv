@@ -1,0 +1,4 @@
+source,detector,flagged,injected,true_positives,precision,recall
+Synthetic site operations · injected records · seed 42,robust_zscore,275,326,231,0.840000,0.708589
+Synthetic site operations · injected records · seed 42,isolation_forest,413,326,246,0.595642,0.754601
+Synthetic site operations · injected records · seed 42,merged,447,326,246,0.550336,0.754601

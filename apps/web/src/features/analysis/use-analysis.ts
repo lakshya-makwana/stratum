@@ -3,6 +3,8 @@ import { request } from "@/lib/api-client";
 import type { components } from "@/lib/api-types";
 export type S = components["schemas"];
 type Resources = {
+  forecast: S["Forecast"];
+  anomalies: S["Anomalies"];
   overview: S["Overview"];
   "diagnosis/pareto": S["Pareto"];
   "diagnosis/variance": S["Variance"];

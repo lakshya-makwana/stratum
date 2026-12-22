@@ -21,7 +21,12 @@ def find(s: Session, w: UUID, id: UUID) -> dict[str, Any]:
     settings = s.execute(
         text("select category,behaviour from category_settings where dataset_id=:id"), dict(id=id)
     )
-    return dict(row, categories={k: v for k, v in settings})
+    revenue = s.scalars(
+        text("""select distinct r.category from records r join datasets d on d.id=r.dataset_id
+        where d.workspace_id=:w and d.id=:id and r.kind='revenue' order by r.category"""),
+        dict(w=w, id=id),
+    )
+    return dict(row, categories={k: v for k, v in settings}, revenue_categories=list(revenue))
 
 
 def listing(s: Session, w: UUID) -> list[dict[str, Any]]:

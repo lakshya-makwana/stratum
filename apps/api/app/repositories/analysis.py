@@ -50,3 +50,22 @@ def plans(session: Session, workspace: UUID, dataset: UUID) -> tuple[pd.DataFram
     budgets["start_date"] = pd.to_datetime(budgets.start_date)
     snapshots["as_of"] = pd.to_datetime(snapshots.as_of)
     return budgets, snapshots
+
+
+def transactions(session: Session, workspace: UUID, dataset: UUID) -> tuple[pd.DataFrame, str]:
+    result = session.execute(
+        text("""
+        select coalesce(r.meta->>'ref',r.id::text) as ref, r.occurred_on,r.entity,
+        r.category,r.kind,r.amount::float8,r.quantity::float8,r.unit,
+        case when d.source='public' then d.mapping->>'currency' else 'INR' end as currency
+        from datasets d join records r on r.dataset_id=d.id
+        where d.workspace_id=:workspace and d.id=:dataset order by r.id
+    """),
+        dict(workspace=workspace, dataset=dataset),
+    )
+    df = pd.DataFrame(result.all(), columns=list(result.keys()))
+    if df.empty:
+        raise DomainError(404, "not_found", "Dataset not found.")
+    df["occurred_on"] = pd.to_datetime(df.occurred_on)
+    df["quantity"] = pd.to_numeric(df.quantity)
+    return df, str(df.currency.iloc[0])

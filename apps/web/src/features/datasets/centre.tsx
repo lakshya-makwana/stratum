@@ -72,6 +72,12 @@ function Details({ id }: { id: string }) {
         </Button>{" "}
         <Button variant="outline" asChild>
           <a href={"/datasets/" + d.id + "/diagnosis"}>Diagnosis</a>
+        </Button>{" "}
+        <Button variant="outline" asChild>
+          <a href={"/datasets/" + d.id + "/forecast"}>Forecast</a>
+        </Button>{" "}
+        <Button variant="outline" asChild>
+          <a href={"/datasets/" + d.id + "/anomalies"}>Anomalies</a>
         </Button>
       </div>
       <h3>Capabilities</h3>

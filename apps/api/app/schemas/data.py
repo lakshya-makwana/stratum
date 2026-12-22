@@ -41,3 +41,4 @@ class Detail(Summary):
     quality: Quality
     capabilities: dict[str, int | bool]
     categories: dict[str, str]
+    revenue_categories: list[str]

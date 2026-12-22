@@ -3,6 +3,8 @@
 import { useState } from "react";
 import {
   ChartLine,
+  ChartSpline,
+  ScanSearch,
   ChartColumnDecreasing,
   Database,
   Layers2,
@@ -17,6 +19,8 @@ import { useLogout } from "@/features/auth/use-auth";
 const sections = {
   overview: { label: "Overview", icon: ChartLine },
   diagnosis: { label: "Diagnosis", icon: ChartColumnDecreasing },
+  forecast: { label: "Forecast", icon: ChartSpline },
+  anomalies: { label: "Anomalies", icon: ScanSearch },
 };
 export type AnalysisView = keyof typeof sections;
 export function AppShell({

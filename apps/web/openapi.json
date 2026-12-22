@@ -1,6 +1,37 @@
 {
   "components": {
     "schemas": {
+      "Anomalies": {
+        "properties": {
+          "currency": {
+            "title": "Currency",
+            "type": "string"
+          },
+          "eligible": {
+            "title": "Eligible",
+            "type": "integer"
+          },
+          "flags": {
+            "items": {
+              "$ref": "#/components/schemas/Flag"
+            },
+            "title": "Flags",
+            "type": "array"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "currency",
+          "eligible",
+          "total",
+          "flags"
+        ],
+        "title": "Anomalies",
+        "type": "object"
+      },
       "Body_upload_api_v1_datasets_post": {
         "properties": {
           "dayfirst": {
@@ -119,6 +150,61 @@
           "examples"
         ],
         "title": "Check",
+        "type": "object"
+      },
+      "ComparisonRow": {
+        "properties": {
+          "folds": {
+            "items": {
+              "$ref": "#/components/schemas/Fold"
+            },
+            "title": "Folds",
+            "type": "array"
+          },
+          "mae": {
+            "title": "Mae",
+            "type": "number"
+          },
+          "mape": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mape"
+          },
+          "mase": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mase"
+          },
+          "model": {
+            "title": "Model",
+            "type": "string"
+          },
+          "rmse": {
+            "title": "Rmse",
+            "type": "number"
+          }
+        },
+        "required": [
+          "mae",
+          "rmse",
+          "mase",
+          "mape",
+          "model",
+          "folds"
+        ],
+        "title": "ComparisonRow",
         "type": "object"
       },
       "Contribution": {
@@ -252,6 +338,13 @@
           "quality": {
             "$ref": "#/components/schemas/Quality"
           },
+          "revenue_categories": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Revenue Categories",
+            "type": "array"
+          },
           "row_count": {
             "title": "Row Count",
             "type": "integer"
@@ -270,10 +363,18 @@
           "date_max",
           "quality",
           "capabilities",
-          "categories"
+          "categories",
+          "revenue_categories"
         ],
         "title": "Detail",
         "type": "object"
+      },
+      "Detector": {
+        "enum": [
+          "robust_zscore",
+          "isolation_forest"
+        ],
+        "type": "string"
       },
       "Dimension": {
         "enum": [
@@ -320,6 +421,35 @@
         "title": "ErrorEnvelope",
         "type": "object"
       },
+      "Estimate": {
+        "properties": {
+          "amount": {
+            "title": "Amount",
+            "type": "number"
+          },
+          "day": {
+            "format": "date",
+            "title": "Day",
+            "type": "string"
+          },
+          "lower": {
+            "title": "Lower",
+            "type": "number"
+          },
+          "upper": {
+            "title": "Upper",
+            "type": "number"
+          }
+        },
+        "required": [
+          "day",
+          "amount",
+          "lower",
+          "upper"
+        ],
+        "title": "Estimate",
+        "type": "object"
+      },
       "Finding": {
         "properties": {
           "evidence": {
@@ -351,6 +481,230 @@
         "title": "Finding",
         "type": "object"
       },
+      "Flag": {
+        "properties": {
+          "amount": {
+            "title": "Amount",
+            "type": "number"
+          },
+          "category": {
+            "title": "Category",
+            "type": "string"
+          },
+          "detectors": {
+            "items": {
+              "$ref": "#/components/schemas/Detector"
+            },
+            "title": "Detectors",
+            "type": "array"
+          },
+          "entity": {
+            "title": "Entity",
+            "type": "string"
+          },
+          "forest_score": {
+            "title": "Forest Score",
+            "type": "number"
+          },
+          "group_size": {
+            "title": "Group Size",
+            "type": "integer"
+          },
+          "kind": {
+            "title": "Kind",
+            "type": "string"
+          },
+          "median": {
+            "title": "Median",
+            "type": "number"
+          },
+          "occurred_on": {
+            "format": "date",
+            "title": "Occurred On",
+            "type": "string"
+          },
+          "quantity": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Quantity"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          },
+          "ref": {
+            "title": "Ref",
+            "type": "string"
+          },
+          "score": {
+            "title": "Score",
+            "type": "number"
+          },
+          "unit": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unit"
+          },
+          "zscore": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Zscore"
+          }
+        },
+        "required": [
+          "ref",
+          "occurred_on",
+          "entity",
+          "category",
+          "kind",
+          "amount",
+          "quantity",
+          "unit",
+          "median",
+          "group_size",
+          "zscore",
+          "forest_score",
+          "detectors",
+          "score",
+          "reason"
+        ],
+        "title": "Flag",
+        "type": "object"
+      },
+      "Fold": {
+        "properties": {
+          "end": {
+            "format": "date",
+            "title": "End",
+            "type": "string"
+          },
+          "mae": {
+            "title": "Mae",
+            "type": "number"
+          },
+          "mape": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mape"
+          },
+          "mase": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mase"
+          },
+          "rmse": {
+            "title": "Rmse",
+            "type": "number"
+          },
+          "start": {
+            "format": "date",
+            "title": "Start",
+            "type": "string"
+          },
+          "train_end": {
+            "format": "date",
+            "title": "Train End",
+            "type": "string"
+          }
+        },
+        "required": [
+          "mae",
+          "rmse",
+          "mase",
+          "mape",
+          "train_end",
+          "start",
+          "end"
+        ],
+        "title": "Fold",
+        "type": "object"
+      },
+      "Forecast": {
+        "properties": {
+          "chosen": {
+            "title": "Chosen",
+            "type": "string"
+          },
+          "currency": {
+            "title": "Currency",
+            "type": "string"
+          },
+          "forecast": {
+            "items": {
+              "$ref": "#/components/schemas/Estimate"
+            },
+            "title": "Forecast",
+            "type": "array"
+          },
+          "frequency": {
+            "$ref": "#/components/schemas/Interval"
+          },
+          "history": {
+            "items": {
+              "$ref": "#/components/schemas/Point"
+            },
+            "title": "History",
+            "type": "array"
+          },
+          "interval_method": {
+            "title": "Interval Method",
+            "type": "string"
+          },
+          "models": {
+            "items": {
+              "$ref": "#/components/schemas/ComparisonRow"
+            },
+            "title": "Models",
+            "type": "array"
+          },
+          "verdict": {
+            "title": "Verdict",
+            "type": "string"
+          }
+        },
+        "required": [
+          "currency",
+          "frequency",
+          "chosen",
+          "verdict",
+          "interval_method",
+          "history",
+          "forecast",
+          "models"
+        ],
+        "title": "Forecast",
+        "type": "object"
+      },
       "Frequency": {
         "enum": [
           "daily",
@@ -371,6 +725,13 @@
         ],
         "title": "HealthResponse",
         "type": "object"
+      },
+      "Interval": {
+        "enum": [
+          "daily",
+          "weekly"
+        ],
+        "type": "string"
       },
       "Item": {
         "properties": {
@@ -1888,6 +2249,145 @@
         "summary": "Detail"
       }
     },
+    "/api/v1/datasets/{id}/anomalies": {
+      "get": {
+        "operationId": "anomalies_api_v1_datasets__id__anomalies_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "detector",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/Detector"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Detector"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Anomalies"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "summary": "Anomalies"
+      }
+    },
     "/api/v1/datasets/{id}/categories": {
       "post": {
         "operationId": "settings_api_v1_datasets__id__categories_post",
@@ -2463,6 +2963,158 @@
           }
         },
         "summary": "Variance"
+      }
+    },
+    "/api/v1/datasets/{id}/forecast": {
+      "get": {
+        "operationId": "forecast_api_v1_datasets__id__forecast_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "target",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/Kind",
+              "default": "cost"
+            }
+          },
+          {
+            "in": "query",
+            "name": "category",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Category"
+            }
+          },
+          {
+            "in": "query",
+            "name": "horizon",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maximum": 28,
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Horizon"
+            }
+          },
+          {
+            "in": "query",
+            "name": "frequency",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/Interval",
+              "default": "daily"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Forecast"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "summary": "Forecast"
       }
     },
     "/api/v1/datasets/{id}/overview": {

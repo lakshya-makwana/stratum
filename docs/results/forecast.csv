@@ -1,0 +1,11 @@
+source,model,selected,start,end,folds,horizon_days,mae,rmse,mase,mae_minus_naive
+Public M5 · first 100 item-store series · units,naive,False,2011-01-29,2016-04-24,8,14,35.098214,43.264448,1.080852,0.000000
+Public M5 · first 100 item-store series · units,moving_average,False,2011-01-29,2016-04-24,8,14,28.919643,34.658594,0.890585,-6.178571
+Public M5 · first 100 item-store series · units,linear_calendar,False,2011-01-29,2016-04-24,8,14,23.854874,28.956549,0.734592,-11.243340
+Public M5 · first 100 item-store series · units,gradient_boosting,True,2011-01-29,2016-04-24,8,14,23.056832,28.811345,0.710043,-12.041383
+Public M5 · first 100 item-store series · units,seasonal_naive,False,2011-01-29,2016-04-24,8,14,28.919643,37.078223,0.890478,-6.178571
+Synthetic site operations · seed 42 · INR,naive,False,2024-01-01,2025-12-30,8,14,23843.815714,38608.204081,0.333437,0.000000
+Synthetic site operations · seed 42 · INR,moving_average,True,2024-01-01,2025-12-30,8,14,21966.702628,34000.747674,0.309410,-1877.113087
+Synthetic site operations · seed 42 · INR,linear_calendar,False,2024-01-01,2025-12-30,8,14,99484.108514,105234.843341,1.406304,75640.292799
+Synthetic site operations · seed 42 · INR,gradient_boosting,False,2024-01-01,2025-12-30,8,14,29797.341651,43498.260079,0.417375,5953.525937
+Synthetic site operations · seed 42 · INR,seasonal_naive,False,2024-01-01,2025-12-30,8,14,25425.409107,45892.825086,0.358320,1581.593393

@@ -141,6 +141,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/datasets/{id}/anomalies": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Anomalies */
+        get: operations["anomalies_api_v1_datasets__id__anomalies_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/datasets/{id}/categories": {
         parameters: {
             query?: never;
@@ -201,6 +218,23 @@ export interface paths {
         };
         /** Variance */
         get: operations["variance_api_v1_datasets__id__diagnosis_variance_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/datasets/{id}/forecast": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Forecast */
+        get: operations["forecast_api_v1_datasets__id__forecast_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -281,6 +315,17 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** Anomalies */
+        Anomalies: {
+            /** Currency */
+            currency: string;
+            /** Eligible */
+            eligible: number;
+            /** Flags */
+            flags: components["schemas"]["Flag"][];
+            /** Total */
+            total: number;
+        };
         /** Body_upload_api_v1_datasets_post */
         Body_upload_api_v1_datasets_post: {
             /**
@@ -342,6 +387,21 @@ export interface components {
             label: string;
             /** Severity */
             severity: string;
+        };
+        /** ComparisonRow */
+        ComparisonRow: {
+            /** Folds */
+            folds: components["schemas"]["Fold"][];
+            /** Mae */
+            mae: number;
+            /** Mape */
+            mape: number | null;
+            /** Mase */
+            mase: number | null;
+            /** Model */
+            model: string;
+            /** Rmse */
+            rmse: number;
         };
         /** Contribution */
         Contribution: {
@@ -408,11 +468,15 @@ export interface components {
             /** Name */
             name: string;
             quality: components["schemas"]["Quality"];
+            /** Revenue Categories */
+            revenue_categories: string[];
             /** Row Count */
             row_count: number;
             /** Source */
             source: string;
         };
+        /** @enum {string} */
+        Detector: "robust_zscore" | "isolation_forest";
         /** @enum {string} */
         Dimension: "category" | "entity";
         /** ErrorDetail */
@@ -430,6 +494,20 @@ export interface components {
         ErrorEnvelope: {
             error: components["schemas"]["ErrorDetail"];
         };
+        /** Estimate */
+        Estimate: {
+            /** Amount */
+            amount: number;
+            /**
+             * Day
+             * Format: date
+             */
+            day: string;
+            /** Lower */
+            lower: number;
+            /** Upper */
+            upper: number;
+        };
         /** Finding */
         Finding: {
             /** Evidence */
@@ -443,6 +521,86 @@ export interface components {
             /** Method */
             method: string;
         };
+        /** Flag */
+        Flag: {
+            /** Amount */
+            amount: number;
+            /** Category */
+            category: string;
+            /** Detectors */
+            detectors: components["schemas"]["Detector"][];
+            /** Entity */
+            entity: string;
+            /** Forest Score */
+            forest_score: number;
+            /** Group Size */
+            group_size: number;
+            /** Kind */
+            kind: string;
+            /** Median */
+            median: number;
+            /**
+             * Occurred On
+             * Format: date
+             */
+            occurred_on: string;
+            /** Quantity */
+            quantity: number | null;
+            /** Reason */
+            reason: string;
+            /** Ref */
+            ref: string;
+            /** Score */
+            score: number;
+            /** Unit */
+            unit: string | null;
+            /** Zscore */
+            zscore: number | null;
+        };
+        /** Fold */
+        Fold: {
+            /**
+             * End
+             * Format: date
+             */
+            end: string;
+            /** Mae */
+            mae: number;
+            /** Mape */
+            mape: number | null;
+            /** Mase */
+            mase: number | null;
+            /** Rmse */
+            rmse: number;
+            /**
+             * Start
+             * Format: date
+             */
+            start: string;
+            /**
+             * Train End
+             * Format: date
+             */
+            train_end: string;
+        };
+        /** Forecast */
+        Forecast: {
+            /** Chosen */
+            chosen: string;
+            /** Currency */
+            currency: string;
+            /** Forecast */
+            forecast: components["schemas"]["Estimate"][];
+            frequency: components["schemas"]["Interval"];
+            /** History */
+            history: components["schemas"]["Point"][];
+            /** Interval Method */
+            interval_method: string;
+            /** Models */
+            models: components["schemas"]["ComparisonRow"][];
+            /** Verdict */
+            verdict: string;
+        };
         /** @enum {string} */
         Frequency: "daily" | "weekly" | "monthly";
         /** HealthResponse */
@@ -450,6 +608,8 @@ export interface components {
             /** Status */
             status: string;
         };
+        /** @enum {string} */
+        Interval: "daily" | "weekly";
         /** Item */
         Item: {
             /** Amount */
@@ -1432,6 +1592,95 @@ export interface operations {
             };
         };
     };
+    anomalies_api_v1_datasets__id__anomalies_get: {
+        parameters: {
+            query?: {
+                detector?: components["schemas"]["Detector"] | null;
+                limit?: number;
+                offset?: number;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Anomalies"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
     settings_api_v1_datasets__id__categories_post: {
         parameters: {
             query?: never;
@@ -1724,6 +1973,96 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Variance"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    forecast_api_v1_datasets__id__forecast_get: {
+        parameters: {
+            query?: {
+                target?: components["schemas"]["Kind"];
+                category?: string | null;
+                horizon?: number | null;
+                frequency?: components["schemas"]["Interval"];
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Forecast"];
                 };
             };
             /** @description Unauthorized */
