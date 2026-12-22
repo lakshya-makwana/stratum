@@ -4,6 +4,8 @@ The current build follows the [December specification](docs/stratum-spec/README.
 
 Run the new app with `make dev`, after following the linked database and dependency setup. Open http://localhost:3000/register. The Data Centre imports CSV and XLSX files and generates synthetic site records. See the [Phase 1 guide](docs/data-centre.md).
 
+Open a dataset and choose **Overview** or **Diagnosis** to explore trends, compare periods and review project budgets. The [Phase 2 guide](docs/overview-diagnosis.md) explains the calculations and data requirements.
+
 ## Preserved website prototype
 
 Business Strategy & Decision Intelligence for retail SMEs. Understand profit movement, test business assumptions, and turn the evidence into a decision brief.

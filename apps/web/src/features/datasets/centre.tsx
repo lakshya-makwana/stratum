@@ -66,6 +66,14 @@ function Details({ id }: { id: string }) {
           : d.source}{" "}
         · {d.row_count} rows · {d.date_min} – {d.date_max}
       </p>
+      <div>
+        <Button asChild>
+          <a href={"/datasets/" + d.id + "/overview"}>Overview</a>
+        </Button>{" "}
+        <Button variant="outline" asChild>
+          <a href={"/datasets/" + d.id + "/diagnosis"}>Diagnosis</a>
+        </Button>
+      </div>
       <h3>Capabilities</h3>
       {Object.entries(d.capabilities).map(([k, v]) => (
         <div className="data-row" key={k}>

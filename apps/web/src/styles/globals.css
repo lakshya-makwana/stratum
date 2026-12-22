@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "./tokens.css";
 @import "./centre.css";
+@import "./analysis.css";
 
 @theme inline {
   --color-background: var(--background);

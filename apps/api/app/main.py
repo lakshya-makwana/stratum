@@ -5,7 +5,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
 from starlette.middleware.base import RequestResponseEndpoint
 
-from app.api.v1 import auth, workspaces
+from app.api.v1 import analysis, auth, workspaces
 from app.api.v1.deps import SessionDep
 from app.core.config import get_settings
 from app.core.errors import error_response, install_error_handlers
@@ -35,6 +35,7 @@ def create_app() -> FastAPI:
     )
     install_error_handlers(app)
     app.include_router(auth.router, prefix="/api/v1")
+    app.include_router(analysis.router, prefix="/api/v1")
     app.include_router(workspaces.router, prefix="/api/v1")
 
     @app.middleware("http")

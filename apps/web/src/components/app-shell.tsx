@@ -1,17 +1,34 @@
 "use client";
 
 import { useState } from "react";
-import { Database, Layers2, LogOut, Menu, PanelLeftClose } from "lucide-react";
+import {
+  ChartLine,
+  ChartColumnDecreasing,
+  Database,
+  Layers2,
+  LogOut,
+  Menu,
+  PanelLeftClose,
+} from "lucide-react";
 import { Button } from "./ui/button";
 import { ThemeToggle } from "./theme-toggle";
 import { useLogout } from "@/features/auth/use-auth";
 
+const sections = {
+  overview: { label: "Overview", icon: ChartLine },
+  diagnosis: { label: "Diagnosis", icon: ChartColumnDecreasing },
+};
+export type AnalysisView = keyof typeof sections;
 export function AppShell({
+  dataset,
+  view,
   children,
   theme,
   email,
   workspace,
 }: {
+  dataset?: string;
+  view?: AnalysisView;
   children: React.ReactNode;
   theme: string;
   email?: string;
@@ -48,10 +65,30 @@ export function AppShell({
         </div>
         <nav aria-label="Workspace">
           <p className="nav-heading">DATA</p>
-          <a className="nav-link active" href="/datasets" aria-current="page">
+          <a
+            className={view ? "nav-link" : "nav-link active"}
+            href="/datasets"
+            aria-current={view ? undefined : "page"}
+          >
             <Database size={17} />
             Data centre
           </a>
+          {dataset && (
+            <>
+              <p className="nav-heading analysis-nav">ANALYSIS</p>
+              {Object.entries(sections).map(([key, { label, icon: Icon }]) => (
+                <a
+                  key={key}
+                  className={view === key ? "nav-link active" : "nav-link"}
+                  aria-current={view === key ? "page" : undefined}
+                  href={"/datasets/" + encodeURIComponent(dataset) + "/" + key}
+                >
+                  <Icon size={17} />
+                  {label}
+                </a>
+              ))}
+            </>
+          )}
         </nav>
         <div className="sidebar-bottom">
           <ThemeToggle initialTheme={theme} />
@@ -91,7 +128,7 @@ export function AppShell({
             </Button>
             <span>Workspace</span>
             <span className="crumb-divider">/</span>
-            <strong>Data centre</strong>
+            <strong>{view ? sections[view].label : "Data centre"}</strong>
           </div>
           <span className="private-label">Private workspace</span>
         </header>
