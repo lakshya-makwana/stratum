@@ -3,6 +3,7 @@
 import { useState } from "react";
 import {
   ChartLine,
+  FileDown,
   Scale,
   ShieldCheck,
   ChartSpline,
@@ -20,6 +21,7 @@ import { ThemeToggle } from "./theme-toggle";
 import { useLogout } from "@/features/auth/use-auth";
 
 const sections = {
+  reports: { label: "Reports", icon: FileDown },
   optimization: { label: "Optimization", icon: Scale },
   risk: { label: "Risk", icon: ShieldCheck },
   overview: { label: "Overview", icon: ChartLine },
@@ -29,6 +31,7 @@ const sections = {
 };
 export type AnalysisView = keyof typeof sections | "scenarios";
 export function AppShell({
+  demo = false,
   dataset,
   view,
   children,
@@ -36,6 +39,7 @@ export function AppShell({
   email,
   workspace,
 }: {
+  demo?: boolean;
   dataset?: string;
   view?: AnalysisView;
   children: React.ReactNode;
@@ -44,6 +48,7 @@ export function AppShell({
   workspace?: string;
 }) {
   const [expanded, setExpanded] = useState(false);
+  const prefix = demo ? "/demo/" : "/datasets/";
   const logout = useLogout();
   return (
     <div className="app-shell">
@@ -69,32 +74,32 @@ export function AppShell({
           <span className="workspace-avatar">W</span>
           <div>
             <strong>{workspace ?? "Workspace"}</strong>
-            <span>Private workspace</span>
+            <span>{demo ? "Read-only demo" : "Private workspace"}</span>
           </div>
         </div>
         <nav aria-label="Workspace">
           <p className="nav-heading">DATA</p>
           <a
             className={view ? "nav-link" : "nav-link active"}
-            href="/datasets"
+            href={demo ? "/demo" : "/datasets"}
             aria-current={view ? undefined : "page"}
           >
             <Database size={17} />
-            Data centre
+            {demo ? "Demo home" : "Data centre"}
           </a>
           {dataset && (
             <>
               <p className="nav-heading analysis-nav">ANALYSIS</p>
               {Object.entries(sections)
-                .filter(([key]) => !["optimization", "risk"].includes(key))
+                .filter(
+                  ([key]) => !["optimization", "risk", "reports"].includes(key),
+                )
                 .map(([key, { label, icon: Icon }]) => (
                   <a
                     key={key}
                     className={view === key ? "nav-link active" : "nav-link"}
                     aria-current={view === key ? "page" : undefined}
-                    href={
-                      "/datasets/" + encodeURIComponent(dataset) + "/" + key
-                    }
+                    href={prefix + encodeURIComponent(dataset) + "/" + key}
                   >
                     <Icon size={17} />
                     {label}
@@ -106,21 +111,21 @@ export function AppShell({
                   view === "scenarios" ? "nav-link active" : "nav-link"
                 }
                 aria-current={view === "scenarios" ? "page" : undefined}
-                href={"/datasets/" + encodeURIComponent(dataset) + "/scenarios"}
+                href={prefix + encodeURIComponent(dataset) + "/scenarios"}
               >
                 <SlidersHorizontal size={17} />
                 Scenario Lab
               </a>
               {Object.entries(sections)
-                .filter(([key]) => ["optimization", "risk"].includes(key))
+                .filter(([key]) =>
+                  ["optimization", "risk", "reports"].includes(key),
+                )
                 .map(([key, { label, icon: Icon }]) => (
                   <a
                     key={key}
                     className={view === key ? "nav-link active" : "nav-link"}
                     aria-current={view === key ? "page" : undefined}
-                    href={
-                      "/datasets/" + encodeURIComponent(dataset) + "/" + key
-                    }
+                    href={prefix + encodeURIComponent(dataset) + "/" + key}
                   >
                     <Icon size={17} />
                     {label}
@@ -131,24 +136,33 @@ export function AppShell({
         </nav>
         <div className="sidebar-bottom">
           <ThemeToggle initialTheme={theme} />
-          <div className="account">
-            <span className="account-avatar">
-              {email?.charAt(0).toUpperCase() ?? "—"}
-            </span>
-            <span>{email ?? "Loading account…"}</span>
-          </div>
-          <Button
-            variant="ghost"
-            onClick={() => logout.mutate()}
-            disabled={logout.isPending}
-          >
-            <LogOut size={16} />
-            {logout.isPending ? "Signing out…" : "Sign out"}
-          </Button>
-          {logout.isError && (
-            <p role="alert" className="field-error">
-              {logout.error.message}
-            </p>
+          {demo ? (
+            <a className="nav-link" href="/login">
+              Sign in
+            </a>
+          ) : (
+            <>
+              {" "}
+              <div className="account">
+                <span className="account-avatar">
+                  {email?.charAt(0).toUpperCase() ?? "—"}
+                </span>
+                <span>{email ?? "Loading account…"}</span>
+              </div>
+              <Button
+                variant="ghost"
+                onClick={() => logout.mutate()}
+                disabled={logout.isPending}
+              >
+                <LogOut size={16} />
+                {logout.isPending ? "Signing out…" : "Sign out"}
+              </Button>
+              {logout.isError && (
+                <p role="alert" className="field-error">
+                  {logout.error.message}
+                </p>
+              )}
+            </>
           )}
         </div>
       </aside>
@@ -175,7 +189,9 @@ export function AppShell({
                   : "Data centre"}
             </strong>
           </div>
-          <span className="private-label">Private workspace</span>
+          <span className="private-label">
+            {demo ? "Read-only demo" : "Private workspace"}
+          </span>
         </header>
         {children}
         <footer className="workspace-footer">

@@ -81,7 +81,14 @@ function Details({ id }: { id: string }) {
         </Button>{" "}
         <Button variant="outline" asChild>
           <a href={"/datasets/" + d.id + "/scenarios"}>Scenario Lab</a>
-        </Button>
+        </Button>{" "}
+        {["Optimization", "Risk", "Reports"].map((label) => (
+          <Button key={label} variant="outline" asChild>
+            <a href={"/datasets/" + d.id + "/" + label.toLowerCase()}>
+              {label}
+            </a>
+          </Button>
+        ))}
       </div>
       <h3>Capabilities</h3>
       {Object.entries(d.capabilities).map(([k, v]) => (

@@ -1,3 +1,4 @@
+import argparse
 import json
 from hashlib import sha256
 from pathlib import Path
@@ -60,6 +61,10 @@ def seed(s: Session, source: str) -> None:
         persist(s, id, "Site operations · INR", source, data, {}, plans, snapshots)
 
 
-with Session(get_engine()) as session:
-    for source in ["synthetic", "public"]:
-        seed(session, source)
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--synthetic-only", action="store_true")
+    with Session(get_engine()) as session:
+        seed(session, "synthetic")
+        if not parser.parse_args().synthetic_only:
+            seed(session, "public")

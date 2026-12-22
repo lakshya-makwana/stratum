@@ -1,45 +1,38 @@
-# Consulting engagement and portfolio plan
+# Stratum case study
 
-## Engagement question
+## Problem
 
-Why is operating profit declining despite growing sales, and which feasible operating changes should management test first?
+A contractor sees costs rise across sites. Which categories account for the movement, which projects are over budget, and how would a different allocation change the projected cost? Stratum keeps observed transactions, forecasts and user assumptions separate so an analyst can explain each answer.
 
-## Analysis narrative
+## Data and method
 
-1. Context: business model, decision maker, period, source permissions, and data coverage.
-2. Diagnosis: profit issue tree, reconciled movement, product/category contributions, and Pareto concentrations.
-3. Outlook: demand forecast, baseline performance, and data limitations.
-4. Alternatives: baseline policy, scenario assumptions, constrained purchase allocation, and implementation costs.
-5. Recommendation: prioritized action, expected mechanism, modeled impact, risks, responsible role, and review date.
-6. Measurement: compare actual implementation outcomes against a defined baseline and avoid attributing unrelated changes to the tool.
+The operations dataset is synthetic and modeled on a contractor operations schema. A seeded generator produces attendance, wage changes, purchases, contracts, progress and receipts. An adapter joins wages by effective date and preserves worker skills for planning. The public UCI retail sample is a separate sales-only workspace. Public M5 unit sales provide the forecasting benchmark.
 
-## Deliverables
+Forecasts use rolling validation with a last-value baseline. Anomaly evaluation compares merged robust z-score and isolation forest flags with injected labels. Project control compares estimated cost at completion with planted budgets. HiGHS solves bounded piecewise budget allocation and skill-specific transportation problems. Risk samples whole observed days with replacement.
 
-| Artifact | Required contents | Status |
+## Results
+
+| Evidence | Measurement | Interpretation |
 | --- | --- | --- |
-| Working application | Upload-to-report workflow with the chosen dataset (core) | Planned |
-| Executive report | Diagnosis, evidence, options, recommendation, risks, roadmap | Planned |
-| Case study | Problem, methods, evaluation, tradeoffs, limitations | Planned |
-| Executive presentation | 6–8 slides with answer-first storyline and appendix | Planned |
-| Demo recording | Five-minute reproducible walkthrough | Planned |
-| Power BI companion | Same KPI definitions, source version, reconciled totals | Deferred, optional |
-| Excel model | Separate inputs/formulas/outputs, scenario checks, matching totals | Deferred, optional |
+| [Public M5](results/forecast.csv) | Gradient boosting MAE 23.06 units and MASE 0.710 versus naive 35.10 and 1.081 | Aggregate of the first 100 item-store series, 8 rolling folds, 14-day horizon |
+| [Synthetic anomalies](results/anomalies.csv) | 246 of 326 injected records found among 447 flags, precision 55.03%, recall 75.46% | Review remains necessary |
+| [Synthetic cost control](results/control.json) | Both planted overruns found across 7 sites at 5% tolerance | End-of-history check, not an early-warning score |
+| [Synthetic budget assumptions](results/planning.json) | Modeled return rose from 300 to 320 on a budget of 100 | Compared with a bounded equal split |
+| [Synthetic staffing](results/planning.json) | Historical daily cost ₹18,003.01 versus modeled ₹15,245.51 | Same skill demand, fractional average worker-days |
+| [Synthetic risk](results/planning.json) | 10,000 simulations of 30 days in 0.0054 seconds on 20,689 records and 717 observed days | Single local engine run excluding SQL and network time |
+| [Verification](results/verification.json) | 42 API tests, 95.41% API coverage, 9 web unit tests and 11 browser tests | Local run with PostgreSQL and Chromium |
 
-## Five-minute demo
+## Limits and next steps
 
-- 0:00–0:40: explain the retailer's decision and synthetic-data label.
-- 0:40–1:20: show validation and reconciled operating results.
-- 1:20–2:10: explain the profit bridge and evidence limitations.
-- 2:10–2:50: show forecast backtest and selected baseline/candidate.
-- 2:50–4:10: change scenario assumptions and compare baseline with scenario (add the inventory allocation view only if the stretch module ships).
-- 4:10–5:00: export recommendations and explain how actual outcomes would be measured.
+The generated overrun and anomaly labels measure recovery of injected behavior. The modeled staffing reduction assumes crew mobility and excludes travel, shift rules and contractual costs. It is not a client result or realized saving. Daily resampling omits sequences of weather and work stoppages. Next, validate transfer costs and availability with a consenting operator, then evaluate early warnings on held-out periods.
 
-## Real engagement upgrade
+## Reproduce
 
-If a small business gives permission, run one real engagement: anonymize the data, present the diagnosis and a recommendation to the owner, and record their reaction. Keep a short ledger of what the owner said, what they did, and what remains unverified. A real, modest engagement is stronger evidence than a polished synthetic demo. Do not claim realized savings until the owner confirms outcomes against a defined baseline.
+From the API directory run the following after installation. The forecast benchmark downloads public M5 data on its first run.
 
-## Impact and hiring claims
-
-Report measured technical performance, historical backtest results, modeled financial impact, and realized business outcomes separately. Source example amounts are illustrative and are not project results. A proposed purchase saving is not realized profit. For real deployment, record intervention date, comparable baseline, realized costs, confounders, and owner confirmation.
-
-Resume template after implementation: “Built Stratum, a retail decision platform combining [implemented analytics] with [implemented optimization], evaluated on [documented dataset]; achieved [measured technical/model result] and modeled [explicitly labeled impact] under [key assumptions].” Replace placeholders only with evidence. Do not imply paying clients, job placement, or realized savings without proof.
+```sh
+.venv/bin/python -m scripts.benchmark_forecast
+.venv/bin/python -m scripts.benchmark_anomalies
+.venv/bin/python -m scripts.benchmark_control
+.venv/bin/python -m scripts.benchmark_optimization
+```

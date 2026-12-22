@@ -1,0 +1,16 @@
+{
+  "source": "Synthetic contractor operations",
+  "seed": 42,
+  "as_of": "2026-01-04",
+  "tolerance": 0.05,
+  "sites": 7,
+  "planted": [
+    "Site 1",
+    "Site 2"
+  ],
+  "flagged": [
+    "Site 1",
+    "Site 2"
+  ],
+  "matches": 2
+}

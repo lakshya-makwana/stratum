@@ -81,3 +81,19 @@
 .planning figure {
   margin: 0;
 }
+.planning .section-choice {
+  display: flex;
+  gap: 0.45rem;
+  align-items: center;
+  cursor: pointer;
+  color: var(--foreground);
+}
+.planning .section-choice input {
+  width: 1rem;
+  height: 1rem;
+  accent-color: var(--accent);
+}
+.planning article section {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}

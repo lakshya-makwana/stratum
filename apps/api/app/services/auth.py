@@ -26,9 +26,10 @@ def register(session: Session, credentials: Credentials) -> User:
 def login(session: Session, credentials: Credentials) -> User:
     user = accounts.user_by_email(session, str(credentials.email).lower())
     verified = password_hash.verify(
-        credentials.password, user.password_hash if user else _dummy_hash
+        credentials.password,
+        user.password_hash if user and user.password_hash != "!" else _dummy_hash,
     )
-    if user is None or not verified:
+    if user is None or user.password_hash == "!" or not verified:
         raise DomainError(401, "invalid_credentials", "Email or password is incorrect.")
     return user
 

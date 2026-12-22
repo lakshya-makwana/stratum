@@ -9,6 +9,7 @@ import { dateLabel } from "@/lib/format";
 import { useDetail, type S } from "./use-analysis";
 import { defaults } from "./periods";
 import { Failure, Loading } from "./states";
+import { Reports } from "./reports";
 import { Planning } from "./planning";
 import { Overview } from "./overview";
 import { Diagnosis } from "./diagnosis";
@@ -61,11 +62,13 @@ export function AnalysisPage({
     </AppShell>
   );
 }
-function Dashboard({
+export function Dashboard({
+  demo = false,
   d,
   items,
   view,
 }: {
+  demo?: boolean;
   d: S["Detail"];
   items: S["Summary"][];
   view: View;
@@ -89,7 +92,9 @@ function Dashboard({
           aria-label="Dataset"
           value={d.id}
           onChange={(e) =>
-            router.push("/datasets/" + e.target.value + "/" + view)
+            router.push(
+              (demo ? "/demo/" : "/datasets/") + e.target.value + "/" + view,
+            )
           }
         >
           {items.map((i) => (
@@ -108,10 +113,12 @@ function Dashboard({
       {d.source === "public" && (
         <aside className="notice">Public dataset · {d.name}</aside>
       )}
-      {view === "risk" || view === "optimization" ? (
+      {view === "reports" ? (
+        <Reports id={d.id} demo={demo} />
+      ) : view === "risk" || view === "optimization" ? (
         <Planning id={d.id} key={d.id + view} risk={view === "risk"} />
       ) : view === "scenarios" ? (
-        <ScenarioLab key={d.id} dataset={d} />
+        <ScenarioLab demo={demo} key={d.id} dataset={d} />
       ) : view === "forecast" ? (
         <ForecastPanel key={d.id} dataset={d} />
       ) : view === "anomalies" ? (

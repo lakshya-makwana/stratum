@@ -122,6 +122,9 @@ export function AuthForm({
               {registration ? "Sign in" : "Create an account"}
             </Link>
           </p>
+          <p className="auth-alternative">
+            <Link href="/demo">Explore the read-only demo</Link>
+          </p>
         </div>
       </section>
       <footer className="auth-footer">

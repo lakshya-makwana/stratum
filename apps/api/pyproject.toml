@@ -21,10 +21,18 @@ dependencies = [
   "threadpoolctl>=3.8.0",
   "numpy>=2.5.5",
   "scipy>=1.15",
+  "reportlab>=4,<5",
 ]
 
 [dependency-groups]
-dev = ["ruff>=0.9,<1", "mypy>=1.14,<2", "pytest>=8,<10", "pytest-cov>=6,<8", "httpx2>=2,<3"]
+dev = [
+    "ruff>=0.9,<1",
+    "mypy>=1.14,<2",
+    "pytest>=8,<10",
+    "pytest-cov>=6,<8",
+    "httpx2>=2,<3",
+    "pypdf>=5",
+]
 
 [tool.ruff]
 target-version = "py312"

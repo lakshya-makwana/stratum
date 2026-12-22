@@ -5,7 +5,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
 from starlette.middleware.base import RequestResponseEndpoint
 
-from app.api.v1 import analysis, auth, planning, scenarios, workspaces
+from app.api.v1 import analysis, auth, demo, planning, reports, scenarios, workspaces
 from app.api.v1.deps import SessionDep
 from app.core.config import get_settings
 from app.core.errors import error_response, install_error_handlers
@@ -34,6 +34,8 @@ def create_app() -> FastAPI:
         allow_headers=["Content-Type"],
     )
     install_error_handlers(app)
+    app.include_router(demo.router, prefix="/api/v1")
+    app.include_router(reports.router, prefix="/api/v1")
     app.include_router(auth.router, prefix="/api/v1")
     app.include_router(analysis.router, prefix="/api/v1")
     app.include_router(planning.router, prefix="/api/v1")

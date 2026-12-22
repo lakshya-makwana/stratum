@@ -11,7 +11,13 @@ import { usePreview, useSaved } from "./use-scenarios";
 import { Results } from "./results";
 import { SavedScenarios } from "./saved";
 
-export function ScenarioLab({ dataset }: { dataset: S["Detail"] }) {
+export function ScenarioLab({
+  dataset,
+  demo = false,
+}: {
+  demo?: boolean;
+  dataset: S["Detail"];
+}) {
   const params = useSearchParams();
   const form = useForm<Inputs>({
     resolver: zodResolver(inputs),
@@ -46,39 +52,41 @@ export function ScenarioLab({ dataset }: { dataset: S["Detail"] }) {
       <div ref={top} tabIndex={-1} className="lab">
         <div className="lab-toolbar">
           <PeriodControls dataset={dataset} />
-          <form
-            className="save-form"
-            onSubmit={(e) => {
-              e.preventDefault();
-              if (valid && body && name.trim() && !save.isPending)
-                save.mutate(
-                  { ...body, name: name.trim() },
-                  { onSuccess: () => setName("") },
-                );
-            }}
-          >
-            <label>
-              Scenario name
-              <input
-                type="text"
-                placeholder="Enter a name"
-                required
-                maxLength={100}
-                value={name}
-                disabled={save.isPending}
-                onChange={(e) => {
-                  setName(e.target.value);
-                  save.reset();
-                }}
-              />
-            </label>
-            <Button
-              type="submit"
-              disabled={!name.trim() || !valid || save.isPending}
+          {!demo && (
+            <form
+              className="save-form"
+              onSubmit={(e) => {
+                e.preventDefault();
+                if (valid && body && name.trim() && !save.isPending)
+                  save.mutate(
+                    { ...body, name: name.trim() },
+                    { onSuccess: () => setName("") },
+                  );
+              }}
             >
-              {save.isPending ? "Saving…" : "Save scenario"}
-            </Button>
-          </form>
+              <label>
+                Scenario name
+                <input
+                  type="text"
+                  placeholder="Enter a name"
+                  required
+                  maxLength={100}
+                  value={name}
+                  disabled={save.isPending}
+                  onChange={(e) => {
+                    setName(e.target.value);
+                    save.reset();
+                  }}
+                />
+              </label>
+              <Button
+                type="submit"
+                disabled={!name.trim() || !valid || save.isPending}
+              >
+                {save.isPending ? "Saving…" : "Save scenario"}
+              </Button>
+            </form>
+          )}
         </div>
         <div className="lab-status" role="status">
           {!body
@@ -120,7 +128,7 @@ export function ScenarioLab({ dataset }: { dataset: S["Detail"] }) {
             )}
           </div>
         </div>
-        <SavedScenarios store={store} load={load} />
+        {!demo && <SavedScenarios store={store} load={load} />}
       </div>
     </FormProvider>
   );

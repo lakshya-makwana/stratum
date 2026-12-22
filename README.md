@@ -1,63 +1,69 @@
 # Stratum
 
-The current build follows the [December specification](docs/stratum-spec/README.md) in `apps/api` (FastAPI) and `apps/web` (Next.js). See [setup and verification](docs/foundation-status.md) for the new stack. The content below describes the preserved root React/Vite prototype.
+Stratum helps a contractor or analyst trace changes in costs, compare forecasts with a simple baseline and test decisions before committing money or staff.
 
-Run the new app with `make dev`, after following the linked database and dependency setup. Open http://localhost:3000/register. The Data Centre imports CSV and XLSX files and generates synthetic site records. See the [Phase 1 guide](docs/data-centre.md).
+[Open the local demo](http://localhost:3000/demo) after setup. The demo separates synthetic contractor operations from public retail transactions. You can explore both without signing in. Register a private workspace to upload CSV or Excel data and save scenarios.
 
-Open a dataset and choose **Overview** or **Diagnosis** to explore trends, compare periods and review project budgets. The [Phase 2 guide](docs/overview-diagnosis.md) explains the calculations and data requirements.
+![Synthetic site operations overview](docs/screenshots/demo-overview-light.png)
 
-Choose **Forecast** to compare models against a last-value baseline or **Anomalies** to inspect unusual records. The [Phase 3 guide](docs/forecast-anomalies.md) covers validation, limitations and reproducible benchmarks.
+## Architecture
 
-Choose **Scenario Lab** to adjust prices, volumes and costs, then save and compare projections. The [Phase 4 guide](docs/scenario-lab.md) explains the baseline, sensitivity chart and saved results.
-
-## Preserved website prototype
-
-Business Strategy & Decision Intelligence for retail SMEs. Understand profit movement, test business assumptions, and turn the evidence into a decision brief.
-
-## Website first
-
-The first working website is built with React, TypeScript, and Vite. It currently runs entirely in the browser. The [revision 2 planning documents](docs/README.md) are the current product specification; [implementation status](docs/implementation-status.md) distinguishes working features from the full release requirements.
-
-### Run locally
-
-Use Node.js 22.12+ (developed with Node 26) and npm.
-
-```bash
-npm ci
-npm run dev
+```mermaid
+flowchart LR
+  Browser --> Web[Next.js on Vercel]
+  Web -->|same-origin API proxy| API[FastAPI on Render]
+  API -->|workspace-scoped queries| DB[(PostgreSQL on Neon)]
+  API --> Engine[Analytics and optimization]
+  Engine --> Reports[PDF and Excel]
+  Reports --> API
 ```
 
-Open http://127.0.0.1:5173. To verify and produce a static build:
+The diagram shows the intended production topology. The original Vite application remains available as a [separate prototype](docs/prototype-readme.md).
 
-```bash
-npm test
-npm run build
-npm run preview
+## Run locally
+
+Install Node.js 24, npm, Python 3.12, uv, Make and Docker Compose. An existing PostgreSQL server also works. Run these commands from the repository root.
+
+```sh
+cp .env.example .env
+openssl rand -hex 32
+# Use the generated value for JWT_SECRET in .env before starting the API.
+docker compose up -d --wait db
+make install
+make migrate
+make seed
+make dev
 ```
 
-## Working features
+The web app uses [localhost:3000](http://localhost:3000/login). The [API health check](http://127.0.0.1:8000/api/v1/health) includes a database query. Seeding imports public UCI Online Retail on the first run. For offline synthetic data only, run `cd apps/api && .venv/bin/python -m scripts.seed --synthetic-only` in a subshell instead of `make seed`.
 
-- Responsive business overview with synthetic retail data, year selection, revenue chart, category margins, and reconciled operating-profit bridge.
-- Transparent scenario assumptions and baseline comparison, separating investment cash outflow from operating profit.
-- Demand baseline exploration with visible historical validation and unsupported-history states.
-- CSV ledger validation, preview, and explicit expense-completeness gating.
-- Executive decision brief with Markdown evidence export and browser print/save-as-PDF styling.
-- Self-hosted fonts; no external AI calls or data-upload service.
+## Explore a decision
 
-Uploads and scenario inputs are held in memory and reset on reload. All demo data is synthetic. Forecasts and scenario effects are projections. This is not the completed core release: accounts, managed persistence, workspace isolation, versioned saved runs, and server-generated reports remain to be built.
+1. Import data in the [Data Centre](docs/data-centre.md) and review rejected rows and quality checks.
+2. Use [Overview and Diagnosis](docs/overview-diagnosis.md) to inspect category concentration, changing costs and project overruns.
+3. Compare [forecast validation and anomaly flags](docs/forecast-anomalies.md). The retail sample is too short for forecast validation. Use the synthetic workspace for the interactive forecast.
+4. Change assumed price, volume or cost in [Scenario Lab](docs/scenario-lab.md). Compare budget allocations against a bounded equal split or workforce costs against historical staffing.
+5. Run Risk to resample observed days. Reports lets you preview sections and download a PDF or a workbook with scenario formulas. Risk in the report uses the displayed default settings, independently of the last interactive run.
 
-## Direction from revision 2
+![Report selection and preview](docs/screenshots/demo-reports-light.png)
 
-Core: diagnosis, scenarios, and report; supporting demand outlook; inventory allocation only after core release. The planned API is synchronous FastAPI with request deadlines. Supabase is the proposed managed auth/PostgreSQL/private-storage provider. No queue or worker is planned. AI narration, Power BI, and Excel are deferred.
+## Configuration and release
 
-## Source layout
+| Variable | Set on | Purpose |
+| --- | --- | --- |
+| DATABASE_URL | API | PostgreSQL SQLAlchemy URL using postgresql+psycopg and sslmode=require in production |
+| JWT_SECRET | API | Private random signing secret of at least 32 characters |
+| WEB_ORIGIN | API | Exact browser origin, including scheme, without a trailing slash |
+| COOKIE_SECURE | API | true over HTTPS, false only for local HTTP |
+| API_INTERNAL_URL | Web build | API origin without a trailing slash. Defaults to http://127.0.0.1:8000 |
+| PORT | API container | HTTP port provided by the host |
 
-- `src/domain.ts`: financial, scenario, and forecast calculations.
-- `src/demo.ts`: deterministic synthetic retail fixture.
-- `src/csv.ts`: bounded CSV parser, validator, and sample export.
-- `src/report.ts`: deterministic report and evidence notes.
-- `src/main.tsx`, `src/styles.css`: website and responsive visual system.
-- `tests/`: financial, import, temporal, and export verification.
-- `docs/`: current v2 specification plus implementation records.
+Use a dedicated Neon database. Link the repository to Render using [the blueprint](render.yaml) and set the database URL and intended Vercel origin. The API container runs Alembic and idempotent seeding before accepting requests. Release one API instance at a time. In Vercel select `apps/web` as the project root and set API_INTERNAL_URL before building. Redeploy after changing that URL. Keep database credentials and signing keys off the web service. Verify health, anonymous exports, registration, login and logout on the final HTTPS origin.
 
-No production service or cloud account is configured by this repository. Do not upload personal data or treat modeled effects as realized business savings.
+## Verification and limitations
+
+Run `make check` and `make build`. With both development servers running, run `cd apps/web && npx playwright install chromium && npm run test:smoke`. For the prototype, run `npm ci && npm test && npm run build` at the root.
+
+[Case study and measured results](docs/case-study.md) · [Specification](docs/stratum-spec/README.md)
+
+Forecast errors depend on the selected history. Anomalies require review. Optimization ignores travel and scheduling constraints, and assumes user-supplied response rates. Workforce allocation needs skill and wage metadata from the site adapter. The bootstrap preserves same-day relationships but omits time dependence. Modeled savings have not been realized or independently validated.

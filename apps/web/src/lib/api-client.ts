@@ -53,7 +53,13 @@ export async function request(
 ): Promise<unknown> {
   let response: Response;
   try {
-    response = await fetch(path, {
+    const demo =
+      typeof window !== "undefined" &&
+      /^\/demo(\/|$)/.test(window.location.pathname);
+    const endpoint = demo
+      ? path.replace(/^\/api\/v1\/datasets\//, "/api/v1/demo/datasets/")
+      : path;
+    response = await fetch(endpoint, {
       method,
       credentials: "same-origin",
       headers:
