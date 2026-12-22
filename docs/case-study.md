@@ -20,7 +20,7 @@ Forecasts use rolling validation with a last-value baseline. Anomaly evaluation 
 | [Synthetic budget assumptions](results/planning.json) | Modeled return rose from 300 to 320 on a budget of 100 | Compared with a bounded equal split |
 | [Synthetic staffing](results/planning.json) | Historical daily cost ₹18,003.01 versus modeled ₹15,245.51 | Same skill demand, fractional average worker-days |
 | [Synthetic risk](results/planning.json) | 10,000 simulations of 30 days in 0.0054 seconds on 20,689 records and 717 observed days | Single local engine run excluding SQL and network time |
-| [Verification](results/verification.json) | 42 API tests, 95.41% API coverage, 9 web unit tests and 11 browser tests | Local run with PostgreSQL and Chromium |
+| [Verification](results/verification.json) | 43 API tests, 95.43% API coverage, 9 web unit tests and 11 browser tests | Local run with PostgreSQL and Chromium |
 
 ## Limits and next steps
 

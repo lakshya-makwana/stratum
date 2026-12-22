@@ -6,6 +6,12 @@ from fastapi.testclient import TestClient
 from sqlalchemy import create_engine
 from sqlalchemy.orm import Session
 
+# Keep tests off the production database when Neon has populated the root .env.
+os.environ["DATABASE_URL"] = (
+    os.getenv("TEST_DATABASE_URL")
+    or os.getenv("DATABASE_URL")
+    or "postgresql+psycopg://stratum:stratum@127.0.0.1:5433/stratum"
+)
 os.environ.setdefault("JWT_SECRET", "test-secret-for-stratum-only-at-least-32-characters")
 os.environ.setdefault("COOKIE_SECURE", "false")
 os.environ.setdefault("AUTH_ATTEMPTS_PER_MINUTE", "100")

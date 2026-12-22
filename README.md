@@ -51,18 +51,22 @@ The web app uses [localhost:3000](http://localhost:3000/login). The [API health 
 
 | Variable | Set on | Purpose |
 | --- | --- | --- |
-| DATABASE_URL | API | PostgreSQL SQLAlchemy URL using postgresql+psycopg and sslmode=require in production |
+| DATABASE_URL | API | Pooled Neon URL for app traffic. The API selects psycopg and retains TLS parameters |
+| DATABASE_URL_UNPOOLED | API | Direct Neon URL for Alembic. Local PostgreSQL can use DATABASE_URL for both |
+| TEST_DATABASE_URL | Tests | Isolated PostgreSQL database for the API test suite |
 | JWT_SECRET | API | Private random signing secret of at least 32 characters |
 | WEB_ORIGIN | API | Exact browser origin, including scheme, without a trailing slash |
 | COOKIE_SECURE | API | true over HTTPS, false only for local HTTP |
 | API_INTERNAL_URL | Web build | API origin without a trailing slash. Defaults to http://127.0.0.1:8000 |
 | PORT | API container | HTTP port provided by the host |
 
-Use a dedicated Neon database. Link the repository to Render using [the blueprint](render.yaml) and set the database URL and intended Vercel origin. The API container runs Alembic and idempotent seeding before accepting requests. Release one API instance at a time. In Vercel select `apps/web` as the project root and set API_INTERNAL_URL before building. Redeploy after changing that URL. Keep database credentials and signing keys off the web service. Verify health, anonymous exports, registration, login and logout on the final HTTPS origin.
+The root Neon policy declares Postgres only. With the CLI linked to the desired project and branch, run `neon deploy` from the repository root. Confirm the selected branch before running `make migrate` and `make seed`. The API reads the root .env and then .env.local, with process variables taking priority. Keep both files private. The CLI's branch metadata and function host suffix are informational. The browser accesses only the FastAPI endpoints.
+
+Use a dedicated Neon database. Link the repository to Render using [the blueprint](render.yaml) and set both database URLs and the intended Vercel origin. The API container runs Alembic and idempotent seeding before accepting requests. Release one API instance at a time. In Vercel select `apps/web` as the project root and set API_INTERNAL_URL before building. Redeploy after changing that URL. Keep database credentials and signing keys off the web service. Verify health, anonymous exports, registration, login and logout on the final HTTPS origin.
 
 ## Verification and limitations
 
-Run `make check` and `make build`. With both development servers running, run `cd apps/web && npx playwright install chromium && npm run test:smoke`. For the prototype, run `npm ci && npm test && npm run build` at the root.
+Run `make check` and `make build`. Use a migrated test database for checks and a disposable application environment for the full browser suite, which registers accounts. To test only the read-only demo, use `npm --prefix apps/web run test:smoke -- --grep "read-only demo"`. With both development servers running, run `cd apps/web && npx playwright install chromium && npm run test:smoke`. For the prototype, run `npm ci && npm test && npm run build` at the root.
 
 [Case study and measured results](docs/case-study.md) · [Specification](docs/stratum-spec/README.md)
 
