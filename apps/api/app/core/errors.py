@@ -1,7 +1,8 @@
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, Request, status
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from sqlalchemy.exc import OperationalError
+from sqlalchemy.exc import TimeoutError as PoolTimeout
 from starlette.exceptions import HTTPException
 
 
@@ -19,8 +20,9 @@ def error_response(status: int, code: str, message: str) -> JSONResponse:
 
 
 def install_error_handlers(app: FastAPI) -> None:
+    @app.exception_handler(PoolTimeout)
     @app.exception_handler(OperationalError)
-    async def database_error(request: Request, exc: OperationalError) -> JSONResponse:
+    async def database_error(request: Request, exc: OperationalError | PoolTimeout) -> JSONResponse:
         return error_response(503, "service_unavailable", "Database unavailable. Please try again.")
 
     @app.exception_handler(DomainError)
@@ -33,4 +35,10 @@ def install_error_handlers(app: FastAPI) -> None:
 
     @app.exception_handler(HTTPException)
     async def http_error(request: Request, exc: HTTPException) -> JSONResponse:
-        return error_response(exc.status_code, "http_error", str(exc.detail))
+        return error_response(
+            exc.status_code,
+            "request_too_large"
+            if exc.status_code == status.HTTP_413_CONTENT_TOO_LARGE
+            else "http_error",
+            str(exc.detail),
+        )

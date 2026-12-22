@@ -1,5 +1,9 @@
 # Stratum
 
+**[Frontend · Next.js](apps/web)** · **[Backend · FastAPI](apps/api)** · [Database migrations](apps/api/migrations) · [Release checklist](apps/api/README.md#publication-checklist)
+
+This monorepo keeps the two deployable applications under `apps/`. The root `src/` and `public/` directories belong to the earlier Vite prototype. Use `apps/web` as the Vercel root and `apps/api` as the Render root.
+
 Stratum helps a contractor or analyst trace changes in costs, compare forecasts with a simple baseline and test decisions before committing money or staff.
 
 [Open the local demo](http://localhost:3000/demo) after setup. The demo separates synthetic contractor operations from public retail transactions. You can explore both without signing in. Register a private workspace to upload CSV or Excel data and save scenarios.
@@ -51,6 +55,7 @@ The web app uses [localhost:3000](http://localhost:3000/login). The [API health 
 
 | Variable | Set on | Purpose |
 | --- | --- | --- |
+| APP_ENV | API | development locally, production in the API container |
 | DATABASE_URL | API | Pooled Neon URL for app traffic. The API selects psycopg and retains TLS parameters |
 | DATABASE_URL_UNPOOLED | API | Direct Neon URL for Alembic. Local PostgreSQL can use DATABASE_URL for both |
 | TEST_DATABASE_URL | Tests | Isolated PostgreSQL database for the API test suite |
@@ -62,7 +67,7 @@ The web app uses [localhost:3000](http://localhost:3000/login). The [API health 
 
 The root Neon policy declares Postgres only. With the CLI linked to the desired project and branch, run `neon deploy` from the repository root. Confirm the selected branch before running `make migrate` and `make seed`. The API reads the root .env and then .env.local, with process variables taking priority. Keep both files private. The CLI's branch metadata and function host suffix are informational. The browser accesses only the FastAPI endpoints.
 
-Use a dedicated Neon database. Link the repository to Render using [the blueprint](render.yaml) and set both database URLs and the intended Vercel origin. The API container runs Alembic and idempotent seeding before accepting requests. Release one API instance at a time. In Vercel select `apps/web` as the project root and set API_INTERNAL_URL before building. Redeploy after changing that URL. Keep database credentials and signing keys off the web service. Verify health, anonymous exports, registration, login and logout on the final HTTPS origin.
+Use a dedicated Neon database. Link the repository to Render using [the blueprint](render.yaml) and set both database URLs and the intended Vercel origin. The API container runs Alembic before accepting requests. Seed new demo databases separately. Release one API instance at a time. In Vercel select `apps/web` as the project root and set API_INTERNAL_URL before building. Redeploy after changing that URL. Keep database credentials and signing keys off the web service. Verify health, anonymous exports, registration, login and logout on the final HTTPS origin.
 
 ## Verification and limitations
 

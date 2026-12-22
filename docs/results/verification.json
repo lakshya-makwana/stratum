@@ -1,8 +1,8 @@
 {
   "date": "2026-12-22",
   "environment": "Local PostgreSQL, Chromium smoke tests and Chrome Lighthouse accessibility snapshots",
-  "api_tests": 43,
-  "api_coverage_percent": 95.43,
+  "api_tests": 52,
+  "api_coverage_percent": 95.67,
   "web_unit_tests": 9,
   "browser_tests": 11,
   "accessibility": {
