@@ -1,0 +1,226 @@
+.lab {
+  scroll-margin-top: var(--space-4);
+}
+.lab:focus {
+  outline: none;
+}
+.lab-toolbar,
+.save-form,
+.lab header,
+.headline-result {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+.lab-toolbar {
+  align-items: flex-end;
+  padding-block: var(--space-5) var(--space-2);
+}
+.lab-toolbar .filters {
+  padding: 0;
+  gap: var(--space-3);
+}
+.lab-toolbar input[type="number"] {
+  width: 7rem;
+}
+.lab .save-form {
+  align-items: flex-end;
+}
+.save-form label {
+  display: grid;
+  gap: var(--space-1);
+}
+.save-form input {
+  width: 13rem;
+}
+.lab-status {
+  min-height: var(--space-8);
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+.lab-grid {
+  display: grid;
+  grid-template-columns: minmax(18rem, 0.88fr) minmax(0, 1.75fr);
+  gap: var(--space-6);
+  align-items: start;
+}
+.lab-output {
+  min-width: 0;
+}
+.levers,
+.scenario-result,
+.saved-lab {
+  padding: var(--space-5);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  min-width: 0;
+}
+.levers h3 {
+  font-size: var(--text-base);
+  margin-top: var(--space-4);
+  margin-bottom: var(--space-2);
+}
+.levers header {
+  margin-bottom: var(--space-2);
+}
+.levers a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--space-8);
+  color: var(--accent);
+  font-size: var(--text-sm);
+  text-decoration: underline;
+  text-underline-offset: var(--space-1);
+  margin-top: var(--space-3);
+}
+.adjustment {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  padding-block: var(--space-2);
+  border-bottom: 1px solid var(--border);
+}
+.adjustment label {
+  font-weight: 550;
+  color: var(--foreground);
+  overflow-wrap: anywhere;
+}
+.adjustment small {
+  height: 1.2rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
+  font-weight: 400;
+  font-size: var(--text-xs);
+  text-transform: capitalize;
+}
+.numeric {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+.numeric input {
+  width: 5.25rem;
+  text-align: right;
+  min-height: var(--space-8);
+  padding-block: var(--space-1);
+}
+.numeric input[name="fixed_cost_delta"] {
+  width: 7.5rem;
+}
+.adjustment input[type="range"] {
+  grid-column: 1/-1;
+  cursor: pointer;
+  accent-color: var(--accent);
+  min-height: var(--space-8);
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 0;
+}
+.cost-sliders {
+  max-height: 27rem;
+  overflow: auto;
+  scrollbar-gutter: stable;
+}
+.lab .headline-result {
+  justify-content: flex-start;
+  min-height: var(--space-16);
+  align-items: baseline;
+  padding: var(--space-2) 0;
+}
+.headline-result strong {
+  font-size: clamp(var(--text-xl), 2.3vw, var(--text-title));
+  letter-spacing: -0.03em;
+  font-weight: 550;
+  overflow-wrap: anywhere;
+}
+.headline-result span {
+  font-weight: 550;
+}
+.lab .gain {
+  color: var(--accent);
+}
+.lab .loss {
+  color: var(--error);
+}
+.lab .scenario-result table {
+  table-layout: fixed;
+  min-width: 34rem;
+}
+.lab .scenario-result td {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.lab .scenario-result td:last-child {
+  font-weight: 600;
+}
+.lab .scenario-result summary {
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+}
+.lab .chart-key {
+  flex-wrap: wrap;
+}
+.lab .saved-lab {
+  margin-top: var(--space-6);
+}
+.saved-lab > p {
+  margin-block: var(--space-2) var(--space-4);
+}
+.saved-lab .table-scroll {
+  max-height: none;
+}
+.saved-lab th:not(:first-child) {
+  max-width: 22rem;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.saved-lab td span {
+  display: inline-block;
+  margin-left: var(--space-2);
+}
+.saved-lab details p {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  max-width: 22rem;
+}
+.lab .saved-lab tr:last-child td {
+  border: none;
+}
+@media (max-width: 1100px) {
+  .lab-grid {
+    gap: var(--space-4);
+    grid-template-columns: minmax(16rem, 0.8fr) minmax(0, 1.6fr);
+  }
+  .lab .scenario-result table {
+    table-layout: auto;
+    min-width: 0;
+  }
+  .lab .scenario-result td,
+  .lab .scenario-result th {
+    padding: var(--space-2);
+  }
+  .levers,
+  .scenario-result,
+  .saved-lab {
+    padding: var(--space-3);
+  }
+}
+@media (max-width: 820px) {
+  .lab-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cost-sliders {
+    max-height: 13rem;
+  }
+  .lab .save-form {
+    justify-content: flex-start;
+  }
+}

@@ -12,6 +12,7 @@ import { Failure, Loading } from "./states";
 import { Overview } from "./overview";
 import { Diagnosis } from "./diagnosis";
 
+import { ScenarioLab } from "@/features/scenarios/lab";
 import { ForecastPanel } from "./forecast";
 import { AnomalyPanel } from "./anomalies";
 export function AnalysisPage({
@@ -73,7 +74,11 @@ function Dashboard({
     <>
       <div className="analysis-head">
         <div>
-          <h1>{view.charAt(0).toUpperCase() + view.slice(1)}</h1>
+          <h1>
+            {view === "scenarios"
+              ? "Scenario Lab"
+              : view.charAt(0).toUpperCase() + view.slice(1)}
+          </h1>
           <p>
             {dateLabel(d.date_min)} – {dateLabel(d.date_max)} ·{" "}
             {d.row_count.toLocaleString("en-IN")} records
@@ -102,7 +107,9 @@ function Dashboard({
       {d.source === "public" && (
         <aside className="notice">Public dataset · {d.name}</aside>
       )}
-      {view === "forecast" ? (
+      {view === "scenarios" ? (
+        <ScenarioLab key={d.id} dataset={d} />
+      ) : view === "forecast" ? (
         <ForecastPanel key={d.id} dataset={d} />
       ) : view === "anomalies" ? (
         <AnomalyPanel key={d.id} dataset={d} />

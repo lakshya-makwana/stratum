@@ -260,6 +260,58 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/datasets/{id}/scenarios": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Listing */
+        get: operations["listing_api_v1_datasets__id__scenarios_get"];
+        put?: never;
+        /** Save */
+        post: operations["save_api_v1_datasets__id__scenarios_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/datasets/{id}/scenarios/simulate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Simulate */
+        post: operations["simulate_api_v1_datasets__id__scenarios_simulate_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/datasets/{id}/scenarios/{scenario_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete */
+        delete: operations["delete_api_v1_datasets__id__scenarios__scenario_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/datasets/{id}/{section}": {
         parameters: {
             query?: never;
@@ -325,6 +377,31 @@ export interface components {
             flags: components["schemas"]["Flag"][];
             /** Total */
             total: number;
+        };
+        /** Assumptions */
+        Assumptions: {
+            /** Category Cost Change Pct */
+            category_cost_change_pct?: {
+                [key: string]: components["schemas"]["Percent"];
+            };
+            /** End */
+            end?: string | null;
+            /**
+             * Fixed Cost Delta
+             * @default 0
+             */
+            fixed_cost_delta: number;
+            /**
+             * Horizon Days
+             * @default 365
+             */
+            horizon_days: number;
+            /** @default 0 */
+            price_change_pct: components["schemas"]["Percent"];
+            /** Start */
+            start?: string | null;
+            /** @default 0 */
+            volume_change_pct: components["schemas"]["Percent"];
         };
         /** Body_upload_api_v1_datasets_post */
         Body_upload_api_v1_datasets_post: {
@@ -608,6 +685,15 @@ export interface components {
             /** Status */
             status: string;
         };
+        /** Impact */
+        Impact: {
+            /** Down */
+            down: number;
+            /** Label */
+            label: string;
+            /** Up */
+            up: number;
+        };
         /** @enum {string} */
         Interval: "daily" | "weekly";
         /** Item */
@@ -662,6 +748,7 @@ export interface components {
             /** Items */
             items: components["schemas"]["Ranked"][];
         };
+        Percent: number;
         /** Period */
         Period: {
             /**
@@ -722,6 +809,77 @@ export interface components {
             /** Vital */
             vital: boolean;
         };
+        /** SaveScenario */
+        SaveScenario: {
+            /** Category Cost Change Pct */
+            category_cost_change_pct?: {
+                [key: string]: components["schemas"]["Percent"];
+            };
+            /** End */
+            end?: string | null;
+            /**
+             * Fixed Cost Delta
+             * @default 0
+             */
+            fixed_cost_delta: number;
+            /**
+             * Horizon Days
+             * @default 365
+             */
+            horizon_days: number;
+            /** Name */
+            name: string;
+            /** @default 0 */
+            price_change_pct: components["schemas"]["Percent"];
+            /** Start */
+            start?: string | null;
+            /** @default 0 */
+            volume_change_pct: components["schemas"]["Percent"];
+        };
+        /** SavedList */
+        SavedList: {
+            /** Items */
+            items: components["schemas"]["SavedScenario"][];
+            /** Total */
+            total: number;
+        };
+        /** SavedScenario */
+        SavedScenario: {
+            assumptions: components["schemas"]["Assumptions"];
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
+            result: components["schemas"]["ScenarioResult"];
+        };
+        /** ScenarioResult */
+        ScenarioResult: {
+            baseline: components["schemas"]["Statement"];
+            /** Currency */
+            currency: string;
+            delta: components["schemas"]["Statement"];
+            /** Fixed Categories */
+            fixed_categories: string[];
+            /** Horizon Days */
+            horizon_days: number;
+            /**
+             * Measure
+             * @enum {string}
+             */
+            measure: "profit" | "total_cost" | "revenue";
+            period: components["schemas"]["Period"];
+            scenario: components["schemas"]["Statement"];
+            /** Sensitivity */
+            sensitivity: components["schemas"]["Impact"][];
+        };
         /** Setting */
         Setting: {
             /**
@@ -763,6 +921,21 @@ export interface components {
             status: "overrun" | "at_risk" | "on_budget" | "unavailable";
             /** Vac */
             vac: number | null;
+        };
+        /** Statement */
+        Statement: {
+            /** Fixed Cost */
+            fixed_cost: number | null;
+            /** Margin */
+            margin: number | null;
+            /** Profit */
+            profit: number | null;
+            /** Revenue */
+            revenue: number | null;
+            /** Total Cost */
+            total_cost: number | null;
+            /** Variable Cost */
+            variable_cost: number | null;
         };
         /** Summary */
         Summary: {
@@ -2155,6 +2328,356 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["Overview"];
                 };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    listing_api_v1_datasets__id__scenarios_get: {
+        parameters: {
+            query?: {
+                limit?: number;
+                offset?: number;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SavedList"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    save_api_v1_datasets__id__scenarios_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SaveScenario"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SavedScenario"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    simulate_api_v1_datasets__id__scenarios_simulate_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Assumptions"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ScenarioResult"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    delete_api_v1_datasets__id__scenarios__scenario_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                scenario_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Unauthorized */
             401: {

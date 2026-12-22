@@ -4,6 +4,7 @@ import { useState } from "react";
 import {
   ChartLine,
   ChartSpline,
+  SlidersHorizontal,
   ScanSearch,
   ChartColumnDecreasing,
   Database,
@@ -22,7 +23,7 @@ const sections = {
   forecast: { label: "Forecast", icon: ChartSpline },
   anomalies: { label: "Anomalies", icon: ScanSearch },
 };
-export type AnalysisView = keyof typeof sections;
+export type AnalysisView = keyof typeof sections | "scenarios";
 export function AppShell({
   dataset,
   view,
@@ -91,6 +92,17 @@ export function AppShell({
                   {label}
                 </a>
               ))}
+              <p className="nav-heading analysis-nav">DECISIONS</p>
+              <a
+                className={
+                  view === "scenarios" ? "nav-link active" : "nav-link"
+                }
+                aria-current={view === "scenarios" ? "page" : undefined}
+                href={"/datasets/" + encodeURIComponent(dataset) + "/scenarios"}
+              >
+                <SlidersHorizontal size={17} />
+                Scenario Lab
+              </a>
             </>
           )}
         </nav>
@@ -132,7 +144,13 @@ export function AppShell({
             </Button>
             <span>Workspace</span>
             <span className="crumb-divider">/</span>
-            <strong>{view ? sections[view].label : "Data centre"}</strong>
+            <strong>
+              {view === "scenarios"
+                ? "Scenario Lab"
+                : view
+                  ? sections[view].label
+                  : "Data centre"}
+            </strong>
           </div>
           <span className="private-label">Private workspace</span>
         </header>
