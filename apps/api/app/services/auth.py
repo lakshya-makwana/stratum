@@ -17,13 +17,17 @@ def register(session: Session, credentials: Credentials) -> User:
         )
     except IntegrityError as exc:
         session.rollback()
-        raise DomainError(409, "account_exists", "An account with this email already exists.") from exc
+        raise DomainError(
+            409, "account_exists", "An account with this email already exists."
+        ) from exc
     return user
 
 
 def login(session: Session, credentials: Credentials) -> User:
     user = accounts.user_by_email(session, str(credentials.email).lower())
-    verified = password_hash.verify(credentials.password, user.password_hash if user else _dummy_hash)
+    verified = password_hash.verify(
+        credentials.password, user.password_hash if user else _dummy_hash
+    )
     if user is None or not verified:
         raise DomainError(401, "invalid_credentials", "Email or password is incorrect.")
     return user
@@ -51,4 +55,3 @@ def describe_workspace(session: Session, user: User) -> WorkspaceResponse:
 
 def logout(session: Session, user: User) -> None:
     accounts.revoke_sessions(session, user)
-

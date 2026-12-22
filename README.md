@@ -1,5 +1,11 @@
 # Stratum
 
+The current build follows the [December specification](docs/stratum-spec/README.md) in `apps/api` (FastAPI) and `apps/web` (Next.js). See [setup and verification](docs/foundation-status.md) for the new stack. The content below describes the preserved root React/Vite prototype.
+
+Run the new app with `make dev`, after following the linked database and dependency setup. Open http://localhost:3000/register.
+
+## Preserved website prototype
+
 Business Strategy & Decision Intelligence for retail SMEs. Understand profit movement, test business assumptions, and turn the evidence into a decision brief.
 
 ## Website first

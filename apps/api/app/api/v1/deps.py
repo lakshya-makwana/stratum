@@ -36,4 +36,3 @@ ContextDep = Annotated[WorkspaceContext, Depends(workspace_context)]
 def require_origin(request: Request) -> None:
     if request.headers.get("origin") != request.app.state.settings.web_origin:
         raise DomainError(403, "invalid_origin", "This request must come from the Stratum web app.")
-

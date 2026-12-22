@@ -22,4 +22,3 @@ class AuthLimiter:
                 return False
             times.append(now)
             return True
-

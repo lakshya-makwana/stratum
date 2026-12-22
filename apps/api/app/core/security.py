@@ -19,17 +19,28 @@ def make_token(user_id: UUID, version: int, kind: str) -> str:
     )
     now = datetime.now(UTC)
     return jwt.encode(
-        {"sub": str(user_id), "ver": version, "kind": kind, "iat": now, "exp": now + lifetime,
-         "iss": "stratum", "aud": "stratum-web"},
-        settings.jwt_secret.get_secret_value(), algorithm="HS256",
+        {
+            "sub": str(user_id),
+            "ver": version,
+            "kind": kind,
+            "iat": now,
+            "exp": now + lifetime,
+            "iss": "stratum",
+            "aud": "stratum-web",
+        },
+        settings.jwt_secret.get_secret_value(),
+        algorithm="HS256",
     )
 
 
 def read_token(token: str, kind: str) -> tuple[UUID, int]:
     try:
         claims = jwt.decode(
-            token, get_settings().jwt_secret.get_secret_value(), algorithms=["HS256"],
-            issuer="stratum", audience="stratum-web",
+            token,
+            get_settings().jwt_secret.get_secret_value(),
+            algorithms=["HS256"],
+            issuer="stratum",
+            audience="stratum-web",
             options={"require": ["sub", "ver", "kind", "iat", "exp"]},
         )
         if claims["kind"] != kind or not isinstance(claims["ver"], int):
@@ -37,4 +48,3 @@ def read_token(token: str, kind: str) -> tuple[UUID, int]:
         return UUID(claims["sub"]), claims["ver"]
     except (jwt.InvalidTokenError, ValueError, TypeError) as exc:
         raise DomainError(401, "unauthenticated", "Sign in to access this workspace.") from exc
-

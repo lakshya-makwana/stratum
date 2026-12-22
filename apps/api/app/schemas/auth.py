@@ -20,4 +20,3 @@ class DatasetList(BaseModel):
 
 class HealthResponse(BaseModel):
     status: str
-

@@ -1,4 +1,6 @@
-# Website implementation status
+# Historical website implementation status
+
+This file describes the November React/Vite prototype. The new build follows [stratum-spec](stratum-spec/README.md); current implementation evidence is in [foundation-status.md](foundation-status.md).
 
 Updated 28 November 2026. The 16 Markdown files from stratum-docs-v2.zip are the current planning specification. They are preserved as supplied. Their planning checklists are not claims of completed implementation.
 

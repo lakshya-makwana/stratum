@@ -14,4 +14,3 @@ def workspace(ctx: ContextDep) -> WorkspaceResponse:
 @router.get("/datasets", response_model=DatasetList)
 def datasets(ctx: ContextDep) -> DatasetList:
     return DatasetList(items=[])
-

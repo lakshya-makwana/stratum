@@ -1,5 +1,7 @@
 # Stratum documentation
 
+The December 2026 [Stratum specification](stratum-spec/README.md) supersedes the retail planning documents below for the new `apps/api` and `apps/web` implementation. See [foundation status](foundation-status.md). The documents below are retained as historical context for the existing root React/Vite prototype.
+
 Business Strategy & Decision Intelligence — turning business data into measurable strategic decisions.
 
 Status: planning, not implemented. Prepared 28 November 2026. Revision 2: scope trimmed for a solo build.

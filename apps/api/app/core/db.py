@@ -15,4 +15,3 @@ def get_engine() -> Engine:
 def get_session() -> Iterator[Session]:
     with sessionmaker(get_engine())() as session:
         yield session
-

@@ -31,4 +31,3 @@ def workspace_for_owner(session: Session, owner_id: UUID) -> Workspace | None:
 def revoke_sessions(session: Session, user: User) -> None:
     user.session_version += 1
     session.commit()
-

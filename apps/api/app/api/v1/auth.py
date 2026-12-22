@@ -12,17 +12,25 @@ router = APIRouter(prefix="/auth", dependencies=[Depends(require_origin)])
 
 def set_cookies(response: Response, user: User) -> None:
     settings = get_settings()
-    for kind, lifetime in (("access", settings.access_minutes * 60),
-                           ("refresh", settings.refresh_days * 86400)):
+    for kind, lifetime in (
+        ("access", settings.access_minutes * 60),
+        ("refresh", settings.refresh_days * 86400),
+    ):
         response.set_cookie(
-            f"stratum_{kind}", make_token(user.id, user.session_version, kind),
-            httponly=True, secure=settings.cookie_secure, samesite="lax",
-            max_age=lifetime, path="/api/v1",
+            f"stratum_{kind}",
+            make_token(user.id, user.session_version, kind),
+            httponly=True,
+            secure=settings.cookie_secure,
+            samesite="lax",
+            max_age=lifetime,
+            path="/api/v1",
         )
 
 
 @router.post("/register", response_model=WorkspaceResponse, status_code=201)
-def register(credentials: Credentials, session: SessionDep, response: Response) -> WorkspaceResponse:
+def register(
+    credentials: Credentials, session: SessionDep, response: Response
+) -> WorkspaceResponse:
     user = auth.register(session, credentials)
     set_cookies(response, user)
     return auth.describe_workspace(session, user)
@@ -48,4 +56,3 @@ def logout(session: SessionDep, user: UserDep, response: Response) -> None:
     auth.logout(session, user)
     for kind in ("access", "refresh"):
         response.delete_cookie(f"stratum_{kind}", path="/api/v1")
-

@@ -3,6 +3,7 @@ node_modules
 package-lock.json
 src/lib/api-types.ts
 next-env.d.ts
+openapi.json
 playwright-report
 test-results
 

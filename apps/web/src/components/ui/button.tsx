@@ -4,15 +4,27 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva("button", {
-  variants: { variant: { default: "button-primary", outline: "button-outline", ghost: "button-ghost" } },
+  variants: {
+    variant: {
+      default: "button-primary",
+      outline: "button-outline",
+      ghost: "button-ghost",
+    },
+  },
   defaultVariants: { variant: "default" },
 });
 
 type ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> &
   VariantProps<typeof buttonVariants> & { asChild?: boolean };
 
-export function Button({ className, variant, asChild = false, ...props }: ButtonProps) {
+export function Button({
+  className,
+  variant,
+  asChild = false,
+  ...props
+}: ButtonProps) {
   const Comp = asChild ? Slot : "button";
-  return <Comp className={cn(buttonVariants({ variant }), className)} {...props} />;
+  return (
+    <Comp className={cn(buttonVariants({ variant }), className)} {...props} />
+  );
 }
-

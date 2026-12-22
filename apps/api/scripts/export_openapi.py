@@ -11,4 +11,3 @@ if "--check" in sys.argv:
         sys.exit("OpenAPI contract is stale. Run make api-types.")
 else:
     destination.write_text(content)
-

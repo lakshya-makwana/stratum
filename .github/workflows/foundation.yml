@@ -1,0 +1,49 @@
+name: Verify foundation
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  foundation:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: stratum
+          POSTGRES_PASSWORD: stratum
+          POSTGRES_DB: stratum
+        ports: ["5433:5432"]
+        options: >-
+          --health-cmd "pg_isready -U stratum"
+          --health-interval 5s --health-timeout 3s --health-retries 10
+    env:
+      DATABASE_URL: postgresql+psycopg://stratum:stratum@127.0.0.1:5433/stratum
+      JWT_SECRET: ci-only-secret-for-stratum-at-least-32-characters
+      WEB_ORIGIN: http://localhost:3000
+      COOKIE_SECURE: "false"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - run: make install
+      - run: make migrate
+      - run: make check
+      - run: make build
+      - run: cd apps/web && npx playwright install --with-deps chromium
+      - run: make dev > /tmp/stratum-dev.log 2>&1 &
+      - run: curl --retry 30 --retry-delay 1 --retry-connrefused --fail http://127.0.0.1:8000/api/v1/health
+      - run: curl --retry 30 --retry-delay 1 --retry-connrefused --fail http://localhost:3000/login
+      - run: npm --prefix apps/web run test:smoke
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: foundation-browser-evidence
+          path: apps/web/test-results/
