@@ -1,8 +1,8 @@
 # Frontend · Next.js
 
-The browser UI lives here. [Routes](src/app) compose [features](src/features) and [shared components](src/components). The [API client](src/lib/api-client.ts) calls the [FastAPI backend](../api) through the same origin.
+The browser UI lives here. [Routes](src/app) compose [features](src/features) and [shared components](src/components). The [API client](src/lib/api-client.ts) calls the [FastAPI backend](../backend) through the same origin.
 
-Follow the [root setup](../../README.md#run-locally) for local development. Run `npm --prefix apps/web run build` from the repository root to build this application.
+Follow the [root setup](../README.md#run-locally) for local development. Run `npm --prefix frontend run build` from the repository root to build this application.
 
 ## Vercel settings
 
@@ -10,7 +10,7 @@ Follow the [root setup](../../README.md#run-locally) for local development. Run 
 | ---------------- | -------------------------------------------------------------------------------- |
 | Repository       | lakshya-makwana/stratum                                                          |
 | Branch           | main                                                                             |
-| Root directory   | apps/web                                                                         |
+| Root directory   | frontend                                                                         |
 | Framework        | Next.js                                                                          |
 | Build command    | npm run build                                                                    |
 | API_INTERNAL_URL | Public HTTPS origin of the FastAPI service, without a trailing slash or API path |

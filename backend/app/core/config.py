@@ -9,7 +9,7 @@ from sqlalchemy.engine import make_url
 
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(
-        env_file=("../../.env", "../../.env.local"),
+        env_file=("../.env", "../.env.local"),
         hide_input_in_errors=True,
         env_ignore_empty=True,
         extra="ignore",

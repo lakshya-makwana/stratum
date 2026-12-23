@@ -38,4 +38,4 @@ data = {
     "budget": allocation.model_dump(exclude={"rows"}),
     "workforce": crew.model_dump(exclude={"rows", "requirements"}),
 }
-Path("../../docs/results/planning.json").write_text(json.dumps(data, indent=2) + "\n")
+Path("../docs/results/planning.json").write_text(json.dumps(data, indent=2) + "\n")

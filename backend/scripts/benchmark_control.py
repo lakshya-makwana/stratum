@@ -22,4 +22,4 @@ result = {
     "flagged": flagged,
     "matches": len(set(flagged) & set(planted)),
 }
-Path("../../docs/results/control.json").write_text(json.dumps(result, indent=2) + "\n")
+Path("../docs/results/control.json").write_text(json.dumps(result, indent=2) + "\n")

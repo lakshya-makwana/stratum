@@ -7,7 +7,7 @@ from app.analytics.forecasting import forecast
 from app.synthetic import Config, generate
 from scripts.fetch_public_data import m5
 
-RESULTS = Path(__file__).resolve().parents[3] / "docs/results"
+RESULTS = Path(__file__).resolve().parents[2] / "docs/results"
 
 
 def benchmark(source: str, df: pd.DataFrame) -> list[dict[str, object]]:

@@ -25,7 +25,7 @@ Open http://localhost:3000/register. The API listens on http://127.0.0.1:8000, w
 
 ## Implemented
 
-- Separate `apps/api` and `apps/web`, a PostgreSQL 16 Compose service, lockfiles, environment example and root Makefile.
+- Separate `backend` and `frontend`, a PostgreSQL 16 Compose service, lockfiles, environment example and root Makefile.
 - FastAPI app factory, typed settings, database session dependency, database health check, structured request logging, consistent error envelope, origin validation and per-client auth rate limiting.
 - Initial Alembic migration for users and private workspaces. `session_version` supports refresh-token rotation and account-wide logout revocation.
 - Registration, login, refresh and logout; Argon2id hashing; short access expiry; HTTP-only cookies; secure cookies by default, with explicit local HTTP override.
@@ -40,7 +40,7 @@ Open http://localhost:3000/register. The API listens on http://127.0.0.1:8000, w
 ```sh
 make check                 # lint, formatting, strict types, contract freshness, tests
 make build                 # production web build
-cd apps/web
+cd frontend
 npx playwright install chromium
 npm run test:smoke         # both services must be running
 ```
@@ -69,4 +69,4 @@ Verified locally on 6 December 2026:
 - Web dependency installation audit: zero known vulnerabilities reported after updating Vitest.
 - Existing root prototype: its original 20 tests and production build passed before work began; source and dependencies were preserved.
 
-Screenshots are produced under the ignored `apps/web/test-results` directory. GitHub CI has been configured but has not been run remotely. Phase 1 remains unstarted pending the specification's phase boundary.
+Screenshots are produced under the ignored `frontend/test-results` directory. GitHub CI has been configured but has not been run remotely. Phase 1 remains unstarted pending the specification's phase boundary.

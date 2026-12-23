@@ -1,6 +1,6 @@
 # Backend · FastAPI
 
-This service owns authentication, workspace access, dataset imports, analytics and report generation. Only the API connects to PostgreSQL. The browser sends same-origin requests through the [frontend](../web).
+This service owns authentication, workspace access, dataset imports, analytics and report generation. Only the API connects to PostgreSQL. The browser sends same-origin requests through the [frontend](../frontend).
 
 ## Code map
 
@@ -18,7 +18,7 @@ This service owns authentication, workspace access, dataset imports, analytics a
 
 ## Development
 
-Follow the [root setup](../../README.md#run-locally). Run commands from the repository root. Use local or disposable PostgreSQL for tests. Set TEST_DATABASE_URL explicitly when using a nondefault test database.
+Follow the [root setup](../README.md#run-locally). Run commands from the repository root. Use local or disposable PostgreSQL for tests. Set TEST_DATABASE_URL explicitly when using a nondefault test database.
 
 - `make dev` starts both services. [Interactive API documentation](http://127.0.0.1:8000/docs) is available in development.
 - `make api-types` updates the web client's generated types after contract changes.
@@ -26,7 +26,7 @@ Follow the [root setup](../../README.md#run-locally). Run commands from the repo
 
 ## Publication checklist
 
-1. Build [the Dockerfile](Dockerfile) with this directory as the build context. The [Render blueprint](../../render.yaml) supplies the production defaults. Use a dedicated database and verify backups before a schema change.
+1. Build [the Dockerfile](Dockerfile) with this directory as the build context. The [Render blueprint](../render.yaml) supplies the production defaults. Use a dedicated database and verify backups before a schema change.
 2. Set APP_ENV to production, COOKIE_SECURE to true and WEB_ORIGIN to the exact HTTPS frontend origin without a trailing slash. Supply a unique JWT_SECRET generated with `openssl rand -hex 32`. Rotating it invalidates sessions.
 3. Supply the pooled DATABASE_URL and direct DATABASE_URL_UNPOOLED from the same Neon branch and database. Preserve sslmode=require or stronger and the original channel binding setting. Keep these secrets in the API host's environment.
 4. Release one instance at a time. The container runs Alembic before serving traffic and stops if migration fails. Demo seeding is a separate operation. Run `python -m scripts.seed` only when initializing a new demo database. The current Neon demo already has both datasets.

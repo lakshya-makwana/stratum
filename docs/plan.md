@@ -2,7 +2,7 @@
 
 ## Execution approach
 
-Build vertical slices so every milestone is demonstrable. Proposed repository layout: apps/web, apps/api, packages/contracts, data/demo, tests/fixtures, and docs. There is no worker app; long computations run inside API requests under time budgets. This documentation package does not create that implementation.
+Build vertical slices so every milestone is demonstrable. Proposed repository layout: frontend, backend, packages/contracts, data/demo, tests/fixtures, and docs. There is no worker app; long computations run inside API requests under time budgets. This documentation package does not create that implementation.
 
 ## P0 — Define a credible business case (weeks 1–2)
 

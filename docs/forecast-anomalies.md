@@ -25,7 +25,7 @@ The list merges records flagged by either detector, ranked by the higher firing 
 After installing dependencies, run these commands from the repository root.
 
 ```sh
-cd apps/api
+cd backend
 .venv/bin/python -m scripts.benchmark_forecast
 .venv/bin/python -m scripts.benchmark_anomalies
 ```

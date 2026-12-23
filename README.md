@@ -1,8 +1,8 @@
 # Stratum
 
-**[Frontend · Next.js](apps/web)** · **[Backend · FastAPI](apps/api)** · [Database migrations](apps/api/migrations) · [Release checklist](apps/api/README.md#publication-checklist)
+**[Frontend · Next.js](frontend)** · **[Backend · FastAPI](backend)** · [Database migrations](backend/migrations) · [Release checklist](backend/README.md#publication-checklist)
 
-This monorepo keeps the two deployable applications under `apps/`. The root `src/` and `public/` directories belong to the earlier Vite prototype. Use `apps/web` as the Vercel root and `apps/api` as the Render root.
+This monorepo keeps the two deployable applications in top-level directories. The root `src/` and `public/` directories belong to the earlier Vite prototype. Use `frontend` as the Vercel root and `backend` as the Render root.
 
 Stratum helps a contractor or analyst trace changes in costs, compare forecasts with a simple baseline and test decisions before committing money or staff.
 
@@ -39,7 +39,7 @@ make seed
 make dev
 ```
 
-The web app uses [localhost:3000](http://localhost:3000/login). The [API health check](http://127.0.0.1:8000/api/v1/health) includes a database query. Seeding imports public UCI Online Retail on the first run. For offline synthetic data only, run `cd apps/api && .venv/bin/python -m scripts.seed --synthetic-only` in a subshell instead of `make seed`.
+The web app uses [localhost:3000](http://localhost:3000/login). The [API health check](http://127.0.0.1:8000/api/v1/health) includes a database query. Seeding imports public UCI Online Retail on the first run. For offline synthetic data only, run `cd backend && .venv/bin/python -m scripts.seed --synthetic-only` in a subshell instead of `make seed`.
 
 ## Explore a decision
 
@@ -67,11 +67,11 @@ The web app uses [localhost:3000](http://localhost:3000/login). The [API health 
 
 The root Neon policy declares Postgres only. With the CLI linked to the desired project and branch, run `neon deploy` from the repository root. Confirm the selected branch before running `make migrate` and `make seed`. The API reads the root .env and then .env.local, with process variables taking priority. Keep both files private. The CLI's branch metadata and function host suffix are informational. The browser accesses only the FastAPI endpoints.
 
-Use a dedicated Neon database. Link the repository to Render using [the blueprint](render.yaml) and set both database URLs and the intended Vercel origin. The API container runs Alembic before accepting requests. Seed new demo databases separately. Release one API instance at a time. In Vercel select `apps/web` as the project root and set API_INTERNAL_URL before building. Redeploy after changing that URL. Keep database credentials and signing keys off the web service. Verify health, anonymous exports, registration, login and logout on the final HTTPS origin.
+Use a dedicated Neon database. Link the repository to Render using [the blueprint](render.yaml) and set both database URLs and the intended Vercel origin. The API container runs Alembic before accepting requests. Seed new demo databases separately. Release one API instance at a time. In Vercel select `frontend` as the project root and set API_INTERNAL_URL before building. Redeploy after changing that URL. Keep database credentials and signing keys off the web service. Verify health, anonymous exports, registration, login and logout on the final HTTPS origin.
 
 ## Verification and limitations
 
-Run `make check` and `make build`. Use a migrated test database for checks and a disposable application environment for the full browser suite, which registers accounts. To test only the read-only demo, use `npm --prefix apps/web run test:smoke -- --grep "read-only demo"`. With both development servers running, run `cd apps/web && npx playwright install chromium && npm run test:smoke`. For the prototype, run `npm ci && npm test && npm run build` at the root.
+Run `make check` and `make build`. Use a migrated test database for checks and a disposable application environment for the full browser suite, which registers accounts. To test only the read-only demo, use `npm --prefix frontend run test:smoke -- --grep "read-only demo"`. With both development servers running, run `cd frontend && npx playwright install chromium && npm run test:smoke`. For the prototype, run `npm ci && npm test && npm run build` at the root.
 
 [Case study and measured results](docs/case-study.md) · [Specification](docs/stratum-spec/README.md)
 

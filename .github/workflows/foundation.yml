@@ -29,30 +29,30 @@ jobs:
         with:
           node-version: "24"
           cache: npm
-          cache-dependency-path: apps/web/package-lock.json
+          cache-dependency-path: frontend/package-lock.json
       - uses: astral-sh/setup-uv@v6
         with:
           enable-cache: true
       - run: make install
       - run: make migrate
       - run: make check
-      - run: cd apps/api && .venv/bin/python -m scripts.seed --synthetic-only
+      - run: cd backend && .venv/bin/python -m scripts.seed --synthetic-only
       - run: make build
-      - run: cd apps/web && npx playwright install --with-deps chromium
+      - run: cd frontend && npx playwright install --with-deps chromium
       - run: make dev > /tmp/stratum-dev.log 2>&1 &
       - run: curl --retry 30 --retry-delay 1 --retry-connrefused --fail http://127.0.0.1:8000/api/v1/health
       - run: curl --retry 30 --retry-delay 1 --retry-connrefused --fail http://localhost:3000/login
-      - run: npm --prefix apps/web run test:smoke
+      - run: npm --prefix frontend run test:smoke
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: foundation-browser-evidence
-          path: apps/web/test-results/
+          path: frontend/test-results/
   containers:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: docker build -t stratum-api apps/api
+      - run: docker build -t stratum-api backend
       - name: Check production API configuration
         run: |
           docker run --rm -e JWT_SECRET="$(openssl rand -hex 32)" \
@@ -72,7 +72,7 @@ jobs:
             -e APP_ENV=development -e JWT_SECRET="$(openssl rand -hex 32)" \
             -e DATABASE_URL=postgresql://postgres:local-only@db/postgres stratum-api
           curl --retry 30 --retry-delay 1 --retry-all-errors --max-time 5 --fail http://127.0.0.1:8000/live
-      - run: docker build --build-arg API_INTERNAL_URL=http://stratum-api:8000 -t stratum-web apps/web
+      - run: docker build --build-arg API_INTERNAL_URL=http://stratum-api:8000 -t stratum-web frontend
       - run: docker run -d --name web --network stratum-test -p 127.0.0.1:3000:3000 stratum-web
       - name: Wait for the production login page
         run: |
